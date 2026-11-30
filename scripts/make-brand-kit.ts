@@ -2,7 +2,8 @@
 // `npm run brand:kit` builds, renders the icons and share cards, then runs this.
 //   logo/    the lockup (mark and name) and the wordmark: color, reversed, black, white; SVG and PNG 512/1024/2048 wide
 //   mark/    the mark: color, reversed, black, white, tile; SVG and PNG 64 to 1024
-//   social/  avatars and banners (src/brand/kit.ts lists sizes and safe areas), drawn from the home page's lesson cards
+//   social/  avatars and banners (src/brand/kit.ts lists sizes and safe areas), drawn from the home page's lesson cards;
+//            the avatars are the app icon from the preset's brand kit (public/brand/kit/, scripts/brand-kit.mjs) when it has one
 //   email/   the lockup at 400 px wide for a 200 px signature, on white and transparent
 //   colors/  tokens.json, tokens.css and colors.md
 // The app icons and the site's share card are not copied: the kit points at the files the site serves (kit.json), so the
@@ -10,6 +11,7 @@
 // Nothing here is redrawn: the logo files are the preset's LogoMark and Wordmark as the site renders them, recoloured.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname } from "node:path"
+import { Resvg } from "@resvg/resvg-js"
 import { launch } from "./chrome.ts"
 import { serve } from "./serve.ts"
 import {
@@ -26,7 +28,8 @@ const t = readTokens(preset)
 const art = sourceArt()
 const appIcon = readFileSync(`${presetDir(preset)}/app-icon.svg`, "utf8")
 
-rmSync(`public/${KIT_DIR}`, { recursive: true, force: true })
+// Only this script's folders: public/brand/kit/ belongs to scripts/brand-kit.mjs (npm run icons).
+for (const d of ["logo", "mark", "social", "email", "colors"]) rmSync(`public/${KIT_DIR}/${d}`, { recursive: true, force: true })
 const written: string[] = []
 const write = (rel: string, data: string | Buffer) => {
   const p = `public/${KIT_DIR}/${rel}`
@@ -85,10 +88,14 @@ await render(lockup, 400, eh, "email/signature-logo@2x-transparent.png")
 await opaque()
 await render(lockup, 400, eh, "email/signature-logo@2x.png", hexOf(t.light, "card"))
 
-// Social: avatars are the app icon (it reads as a circle too); banners are pages in the build.
+// Social: avatars are the app icon (it reads as a circle too); banners are pages in the build. With a brand kit the
+// avatars are its square icon drawn by resvg, so avatar-400 is byte for byte the kit's own avatar.
+const kitIcon = `public/${KIT_DIR}/kit/icon/${id}-icon-default.svg`
 for (const b of BANNERS) {
   if (b.kind === "avatar") {
-    await render(appIcon, b.w, b.h, `social/${b.id}.png`)
+    if (existsSync(kitIcon))
+      write(`social/${b.id}.png`, Buffer.from(new Resvg(readFileSync(kitIcon, "utf8"), { fitTo: { mode: "width", value: b.w }, background: "rgba(0,0,0,0)" }).render().asPng()))
+    else await render(appIcon, b.w, b.h, `social/${b.id}.png`)
     continue
   }
   await tab.size(b.w, b.h)

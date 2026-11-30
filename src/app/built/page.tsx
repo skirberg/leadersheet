@@ -41,6 +41,7 @@ const STACK: { title: string; items: Item[] }[] = [
       { name: "cmdk", version: v("cmdk"), what: "The ⌘K search.", url: "https://cmdk.paco.me" },
       { name: "next-themes", version: v("next-themes"), what: "Follows your device, or your pick.", url: "https://github.com/pacocoursey/next-themes" },
       { name: "Lucide", version: v("lucide-react"), what: "Icons.", url: "https://lucide.dev" },
+      { name: "resvg", version: v("@resvg/resvg-js"), what: "Draws the app icons, favicons and logo files from one mark, the same bytes every run.", url: "https://github.com/thx/resvg-js" },
     ],
   },
   {

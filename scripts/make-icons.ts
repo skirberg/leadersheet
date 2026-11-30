@@ -9,16 +9,22 @@
 //   public/icons/icon-1024.png                the brand kit and app stores
 //   public/icons/shortcut-<id>.png            96 px, one per web app shortcut (long-press the installed app): the
 //                                             section's own glyph from the site's navigation, white on the icon's black
+// A preset with a brand kit (src/brand/presets/<preset>/kit/brand.tokens.json and mark.svg) gets every icon above
+// except the shortcuts from scripts/brand-kit.mjs (resvg): it writes the kit to public/brand/kit/ and copies its files to
+// these paths, so the site's icons and the kit can never differ. A preset without one is drawn here in Chrome.
 // Each file is recorded in src/brand/generated.json with the hash of its sources, so `npm run brand:check` fails when
 // the drawing changes and the icons do not.
 import { copyFileSync, readFileSync, writeFileSync, mkdirSync } from "node:fs"
+import { execFileSync } from "node:child_process"
 import { launch } from "./chrome.ts"
-import { inputsOf, recordGenerated } from "./brand-kit-lib.ts"
+import { inputsOf, kitSources, recordGenerated } from "./brand-kit-lib.ts"
 
 const preset = process.argv[2] ?? "leadersheet"
 const dir = `src/brand/presets/${preset}`
 mkdirSync("public/icons", { recursive: true })
-copyFileSync(`${dir}/favicon.svg`, "public/icon.svg")
+const kit = kitSources(preset)
+if (kit) execFileSync("node", ["scripts/brand-kit.mjs", "--tokens", kit.tokens], { stdio: "inherit" })
+else copyFileSync(`${dir}/favicon.svg`, "public/icon.svg")
 
 const page_ = (svg: string) =>
   `data:text/html,${encodeURIComponent(
@@ -28,7 +34,7 @@ const page_ = (svg: string) =>
 const { page, close } = await launch()
 await page.media({ scheme: "light" })
 
-// App icons: full-bleed square on paper.
+// App icons: full-bleed square on paper (from the kit when the preset has one).
 const app = page_(readFileSync(`${dir}/app-icon.svg`, "utf8"))
 const APP_ICONS: [number, string][] = [
   [180, "public/apple-touch-icon.png"],
@@ -37,7 +43,7 @@ const APP_ICONS: [number, string][] = [
   [512, "public/icons/icon-maskable-512.png"],
   [1024, "public/icons/icon-1024.png"],
 ]
-for (const [size, out] of APP_ICONS) {
+for (const [size, out] of kit ? [] : APP_ICONS) {
   await page.size(size, size)
   await page.go(app, 400)
   writeFileSync(out, await page.png())
@@ -67,34 +73,38 @@ for (const [id, glyph] of SHORTCUTS) {
   console.log(`wrote public/icons/shortcut-${id}.png`)
 }
 
-// favicon.ico: the favicon drawing on a transparent background, one PNG per size.
-await page.send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } })
-const fav = page_(readFileSync(`${dir}/favicon.svg`, "utf8"))
-const pngs: [number, Buffer][] = []
-for (const size of [16, 32, 48]) {
-  await page.size(size, size)
-  await page.go(fav, 400)
-  pngs.push([size, await page.png()])
-}
+// favicon.ico: the favicon drawing on a transparent background, one PNG per size (the kit makes its own).
+if (!kit) await writeIco()
 await close()
 
-const head = Buffer.alloc(6 + 16 * pngs.length)
-head.writeUInt16LE(0, 0) // reserved
-head.writeUInt16LE(1, 2) // type: icon
-head.writeUInt16LE(pngs.length, 4)
-let offset = head.length
-pngs.forEach(([size, png], i) => {
-  const e = 6 + 16 * i
-  head.writeUInt8(size, e) // width
-  head.writeUInt8(size, e + 1) // height
-  head.writeUInt8(0, e + 2) // palette
-  head.writeUInt8(0, e + 3) // reserved
-  head.writeUInt16LE(1, e + 4) // planes
-  head.writeUInt16LE(32, e + 6) // bits per pixel
-  head.writeUInt32LE(png.length, e + 8)
-  head.writeUInt32LE(offset, e + 12)
-  offset += png.length
-})
-writeFileSync("public/favicon.ico", Buffer.concat([head, ...pngs.map(([, png]) => png)]))
-console.log("wrote public/favicon.ico (16, 32, 48)")
+async function writeIco() {
+  await page.send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } })
+  const fav = page_(readFileSync(`${dir}/favicon.svg`, "utf8"))
+  const pngs: [number, Buffer][] = []
+  for (const size of [16, 32, 48]) {
+    await page.size(size, size)
+    await page.go(fav, 400)
+    pngs.push([size, await page.png()])
+  }
+
+  const head = Buffer.alloc(6 + 16 * pngs.length)
+  head.writeUInt16LE(0, 0) // reserved
+  head.writeUInt16LE(1, 2) // type: icon
+  head.writeUInt16LE(pngs.length, 4)
+  let offset = head.length
+  pngs.forEach(([size, png], i) => {
+    const e = 6 + 16 * i
+    head.writeUInt8(size, e) // width
+    head.writeUInt8(size, e + 1) // height
+    head.writeUInt8(0, e + 2) // palette
+    head.writeUInt8(0, e + 3) // reserved
+    head.writeUInt16LE(1, e + 4) // planes
+    head.writeUInt16LE(32, e + 6) // bits per pixel
+    head.writeUInt32LE(png.length, e + 8)
+    head.writeUInt32LE(offset, e + 12)
+    offset += png.length
+  })
+  writeFileSync("public/favicon.ico", Buffer.concat([head, ...pngs.map(([, png]) => png)]))
+  console.log("wrote public/favicon.ico (16, 32, 48)")
+}
 recordGenerated(inputsOf.icons(preset), ["icon.svg", "favicon.ico", ...APP_ICONS.map(([, out]) => out.replace(/^public\//, "")), ...SHORTCUTS.map(([id]) => `icons/shortcut-${id}.png`)])

@@ -1,0 +1,48 @@
+{
+  "$description": "Leadersheet brand kit sources. The colours are the preset's own primitives (tokens/primitives.tokens.json), copied with their names; scripts/brand-kit.mjs draws every logo file and site icon from these and kit/mark.svg.",
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "0": { "$value": { "colorSpace": "oklch", "components": [0, 0, 0], "hex": "#000000" }, "$description": "Ink: the tile and the question line." },
+      "1000": { "$value": { "colorSpace": "oklch", "components": [1, 0, 0], "hex": "#ffffff" }, "$description": "White: the sheet." }
+    },
+    "pink": {
+      "635": { "$value": { "colorSpace": "oklch", "components": [0.6345, 0.2447, 356.07], "hex": "#f1228f" }, "$description": "The signal on paper: the answer dot." },
+      "734": { "$value": { "colorSpace": "oklch", "components": [0.7336, 0.1859, 355.31], "hex": "#ff6fae" }, "$description": "The signal at night." }
+    },
+    "paper": {
+      "964": { "$value": { "colorSpace": "oklch", "components": [0.9643, 0.007, 88.64], "hex": "#f5f3ee" }, "$description": "Ink on the night page." }
+    },
+    "slate": {
+      "204": { "$value": { "colorSpace": "oklch", "components": [0.2042, 0.0129, 264.23], "hex": "#14171d" }, "$description": "Cards at night." }
+    }
+  },
+  "$extensions": {
+    "com.skirberg.brand-kit": {
+      "name": "Leadersheet",
+      "slug": "leadersheet",
+      "mark": "src/brand/presets/leadersheet/kit/mark.svg",
+      "icon": { "markSize": 0.6094350448608398, "offset": [0, 0], "radius": 0.24 },
+      "colorways": {
+        "default": { "ground": "{color.neutral.0}", "roles": { "sheet": "{color.neutral.1000}", "dot": "{color.pink.635}", "bar": "{color.neutral.0}" } },
+        "reversed": { "ground": "{color.paper.964}", "roles": { "sheet": "{color.slate.204}", "dot": "{color.pink.734}", "bar": "{color.paper.964}" } }
+      },
+      "favicon": { "markSize": 0.7086454010009766 },
+      "targets": {
+        "public/icon.svg": "web/icon.svg",
+        "public/favicon.ico": "web/favicon.ico",
+        "public/apple-touch-icon.png": "web/apple-touch-icon.png",
+        "public/icons/icon-192.png": "web/icon-192.png",
+        "public/icons/icon-512.png": "web/icon-512.png",
+        "public/icons/icon-maskable-512.png": "web/icon-mask.png",
+        "public/icons/icon-1024.png": "icon/leadersheet-icon-default.png"
+      },
+      "notes": [
+        "The mark is one of the home page's lesson cards, tilted 12 degrees, with its question line and the pink answer. It is the same drawing as LogoMark and favicon.svg; never straighten the card.",
+        "App icons and avatars draw the sheet at 86% of the favicon's size (app-icon.svg); the favicon fills its tile (favicon.svg). Both sizes were measured from those files.",
+        "In one colour the sheet is solid and the answer dot and question line are holes.",
+        "reversed is the brand kit's colourway for dark grounds: the night theme's ink, card and pink."
+      ]
+    }
+  }
+}

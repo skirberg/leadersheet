@@ -234,10 +234,18 @@ export function pageSource(route: string, out = "out") {
   return m[1].replace(/<script[\s\S]*?<\/script>/g, "")
 }
 
+/** The preset's brand kit sources (scripts/brand-kit.mjs), when it has them: the token file names the mark. */
+export function kitSources(p = activePreset()) {
+  const tokens = `${presetDir(p)}/kit/brand.tokens.json`
+  if (!existsSync(tokens)) return null
+  const mark: string = JSON.parse(readFileSync(tokens, "utf8")).$extensions["com.skirberg.brand-kit"].mark
+  return { tokens, mark, files: [tokens, mark, "scripts/brand-kit.mjs"].map((f) => readFileSync(f, "utf8")) }
+}
+
 /** Inputs of each generator, hashed. Change any of them and the files they made are out of date. */
 export const inputsOf = {
   icons: (p = activePreset()) =>
-    sha256([readFileSync(`${presetDir(p)}/favicon.svg`, "utf8"), readFileSync(`${presetDir(p)}/app-icon.svg`, "utf8"), readFileSync("scripts/make-icons.ts", "utf8")].join("\0")),
+    sha256([readFileSync(`${presetDir(p)}/favicon.svg`, "utf8"), readFileSync(`${presetDir(p)}/app-icon.svg`, "utf8"), readFileSync("scripts/make-icons.ts", "utf8"), ...(kitSources(p)?.files ?? [])].join("\0")),
   og: (route: string) => sha256([pageSource(route), readTokens().css, readFileSync("scripts/make-og.ts", "utf8")].join("\0")),
   kit: (p = activePreset()) =>
     sha256(
@@ -249,6 +257,7 @@ export const inputsOf = {
         readFileSync("src/brand/kit.ts", "utf8"),
         readFileSync("scripts/brand-kit-lib.ts", "utf8"),
         readFileSync("scripts/make-brand-kit.ts", "utf8"),
+        ...(kitSources(p)?.files ?? []),
       ].join("\0")
     ),
 }
