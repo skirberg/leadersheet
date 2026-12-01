@@ -645,7 +645,7 @@ try {
   const { JDS_ITEMS, jdsScore } = await import("../src/data/jds.ts")
   // scoring: each characteristic is three items, one of them reversed; all fours is 4 on each and an MPS of 64, and
   // answering 7 to everything gives 5 on each (7, 7 and the reversed 8 - 7), so a reversed item that is not reversed shows
-  const perDim = [0, 1, 2, 3, 4].map((d) => JDS_ITEMS.filter((it) => it.dim === d).map((it) => (it.part === 2 && it.rev ? "r" : String(it.part))).sort().join(""))
+  const perDim = [0, 1, 2, 3, 4].map((d) => JDS_ITEMS.filter((it) => it.dim === d).map((it) => (it.part === 2 && it.rev ? "r" : String(it.part))).toSorted().join(""))
   const fours = jdsScore(Array(15).fill(4)), sevens = jdsScore(Array(15).fill(7))
   check(JDS_ITEMS.length === 15 && perDim.every((s) => s === "12r"), "every characteristic has a part-one item, a statement and a reversed statement", perDim.join(" "))
   check(Math.round(fours.mps) === 64 && sevens.dims.every((v) => Math.abs(v - 5) < 1e-9) && Math.round(sevens.mps) === 125, "scoring matches the published key", `${Math.round(fours.mps)}, ${Math.round(sevens.mps)}`)

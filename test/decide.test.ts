@@ -8,7 +8,7 @@ import { FRAMEWORKS, seededOrder, sessionById } from "../src/data/course.ts"
 test("ten situations, each offering every way once, on the right points of the line", () => {
   assert.equal(DECIDE_QUIZ.length, 10)
   for (const s of DECIDE_QUIZ) {
-    assert.deepEqual(s.o.map((o) => o[1]).sort(), [...WAYS].sort(), s.tag)
+    assert.deepEqual(s.o.map((o) => o[1]).toSorted(), WAYS.toSorted(), s.tag)
     for (const [says, way, point] of s.o) {
       assert.ok(WAY_POINTS[way].includes(point), `${s.tag}: "${says}" is point ${point}, outside ${way}`)
       assert.ok(says.length > 8 && says.length < 90, `${s.tag}: option length`)
@@ -20,7 +20,7 @@ test("ten situations, each offering every way once, on the right points of the l
 test("the line it scores on is the site's own framework", () => {
   const f = FRAMEWORKS.find((x) => x.id === "continuum-7")!
   assert.equal(f.rows.length, 7)
-  assert.deepEqual(Object.values(WAY_POINTS).flat().sort(), [1, 2, 3, 4, 5, 6, 7])
+  assert.deepEqual(Object.values(WAY_POINTS).flat().toSorted(), [1, 2, 3, 4, 5, 6, 7])
 })
 
 const pick = (ways: Way[]) => ways.map((way, i) => ({ way, point: DECIDE_QUIZ[i].o.find((o) => o[1] === way)![2] }))
@@ -65,6 +65,6 @@ test("option order is seeded, so the server and the browser draw the same quiz",
   for (let i = 0; i < DECIDE_QUIZ.length; i++) {
     const a = seededOrder(4, `decide-${i}`)
     assert.deepEqual(a, seededOrder(4, `decide-${i}`))
-    assert.deepEqual([...a].sort(), [0, 1, 2, 3])
+    assert.deepEqual(a.toSorted(), [0, 1, 2, 3])
   }
 })

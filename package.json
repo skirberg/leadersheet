@@ -11,6 +11,7 @@
     "start": "next start",
     "qa": "node scripts/qa.ts",
     "smoke": "node scripts/smoke.ts",
+    "budget": "node scripts/budget.ts",
     "shots": "node scripts/shots.ts",
     "og": "node scripts/make-og.ts",
     "icons": "node scripts/make-icons.ts",
@@ -27,12 +28,13 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "test": "node --import ./scripts/test-hooks.ts --test test/*.test.ts",
-    "check": "npm run typecheck && npm run lint && npm run tokens:check && npm run contrast && npm test && npm run cases && npm run build && npm run og && npm run previews && npm run voice && npm run brand:check && npm run qa"
+    "check": "npm run typecheck && npm run lint && npm run tokens:check && npm run contrast && npm test && npm run cases && npm run build && npm run budget && npm run og && npm run previews && npm run voice && npm run brand:check && npm run qa"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@number-flow/react": "^0.6.2",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

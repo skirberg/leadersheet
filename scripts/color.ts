@@ -84,7 +84,7 @@ export const luminance = (c: Rgb) => {
 }
 /** WCAG 2.2 contrast ratio, 1 to 21. */
 export const wcag = (a: Rgb, b: Rgb) => {
-  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p)
+  const [x, y] = [luminance(a), luminance(b)].toSorted((p, q) => q - p)
   return (x + 0.05) / (y + 0.05)
 }
 
@@ -95,6 +95,8 @@ export const wcag = (a: Rgb, b: Rgb) => {
  */
 export function apca(text: Rgb, bg: Rgb) {
   const y = ([r, g, b]: Rgb) => 0.2126729 * r ** 2.4 + 0.7151522 * g ** 2.4 + 0.072175 * b ** 2.4
+  // 1.414 is APCA's black-clamp exponent (blkClmp), not the square root of 2
+  // oxlint-disable-next-line approx-constant
   const clampBlack = (v: number) => (v < 0.022 ? v + (0.022 - v) ** 1.414 : v)
   const yt = clampBlack(y(text))
   const yb = clampBlack(y(bg))

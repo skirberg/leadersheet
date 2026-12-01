@@ -30,14 +30,14 @@ function svgImage(svg: SVGSVGElement, w: number, h: number, ink: Ink): Promise<H
   const url = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }))
   return new Promise((done, fail) => {
     const img = new Image()
-    img.onload = () => {
+    img.addEventListener("load", () => {
       URL.revokeObjectURL(url)
       done(img)
-    }
-    img.onerror = (e) => {
+    })
+    img.addEventListener("error", (e) => {
       URL.revokeObjectURL(url)
       fail(e)
-    }
+    })
     img.src = url
   })
 }

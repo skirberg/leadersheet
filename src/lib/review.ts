@@ -31,5 +31,5 @@ export function reschedule(cur: { box: number; due: string } | undefined, ok: bo
 export const dueOf = (review: Review, today = localDay()) =>
   Object.entries(review)
     .filter(([, r]) => r.due <= today)
-    .sort((a, b) => (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : 0))
+    .toSorted((a, b) => (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : 0))
     .map(([q]) => q)

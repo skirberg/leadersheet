@@ -13,7 +13,7 @@ Open an issue with the **Content correction** template: the page, what it says, 
 3. Before you push, run what CI runs:
 
    ```bash
-   npm run typecheck && npm run cases && npm run build && npm run previews && npm run voice && npm run smoke
+   npm run typecheck && npm run cases && npm run build && npm run budget && npm run previews && npm run voice && npm run smoke
    ```
 
    A change to layout or pages also needs `npm run qa` (every page at five widths in light and dark, with axe).
@@ -24,7 +24,7 @@ Open an issue with the **Content correction** template: the page, what it says, 
 - **One accent per view.** Pink marks the one thing to look at; it is never an error color. Wrong answers get a strike and an X in ink.
 - **Numbers are real text.** Animated numbers keep a plain-text copy (`src/components/motion/number.tsx`).
 - **Every decision case** lands on a real row of its lesson's framework, and any model state it writes must be state that model reads (`npm run cases`).
-- **Accessibility:** WCAG 2.1 AA, keyboard reachable, reduced motion respected, 44 px targets on touch.
+- **Accessibility:** WCAG 2.2 AA, keyboard reachable, reduced motion respected, 44 px targets on touch.
 - **No accounts, no cookies, no tracking beyond Vercel's cookieless analytics.** Progress stays in the visitor's browser.
 
 ## Content you contribute

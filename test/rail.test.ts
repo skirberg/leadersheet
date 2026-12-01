@@ -33,7 +33,7 @@ test("a numbered point is named by what it means, with its number as the gloss",
 test("Rewind's line starts level and ends on the total that chooses the ending, for every path", () => {
   for (const t of TALKS) {
     const paths: number[][] = [[]]
-    for (const turn of t.turns) paths.splice(0, paths.length, ...paths.flatMap((p) => turn.lines.map((_, j) => [...p, j])))
+    for (const turn of t.turns) paths.splice(0, paths.length, ...paths.flatMap((p) => turn.lines.map((_, j) => p.concat(j))))
     for (const p of paths) {
       const walk = talkWalk(t, p)
       assert.equal(walk.length, t.turns.length + 1)

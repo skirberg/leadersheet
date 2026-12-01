@@ -21,6 +21,6 @@ export function leadOf(ranked: string[], tally: Record<string, number>, chances:
 export function tallyOf(styles: string[], picks: string[]) {
   const tally: Record<string, number> = Object.fromEntries(styles.map((k) => [k, 0]))
   for (const p of picks) if (p in tally) tally[p] += 1
-  const ranked = [...styles].sort((a, b) => tally[b] - tally[a])
+  const ranked = styles.toSorted((a, b) => tally[b] - tally[a])
   return { tally, ranked }
 }

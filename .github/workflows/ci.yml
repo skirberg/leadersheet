@@ -1,7 +1,8 @@
 name: Checks
 # Every pull request and every push to main: typecheck, lint, the design tokens against their source, contrast in every
 # theme, unit tests, the decision-case contract, the build, link previews, the voice rules, the brand kit's drift check,
-# then the behavior smoke test in headless Chrome under the production headers.
+# then the behavior smoke test in headless Chrome under the production headers. The qa job runs beside it: every page at
+# five widths in light and dark, axe (WCAG 2.2 AA and best practice), sideways scroll and the page grid.
 on:
   pull_request:
   push:
@@ -30,6 +31,8 @@ jobs:
       - run: npm test
       - run: npm run cases
       - run: npm run build
+      # The JavaScript each page loads stays under its ceiling (scripts/budget.ts).
+      - run: npm run budget
       - run: npm run previews
       - run: npm run voice
       # Icons, share cards and the brand kit are current and match what the site serves (no browser needed).
@@ -39,3 +42,23 @@ jobs:
         run: npm run smoke
         env:
           CHROME_PATH: /usr/bin/google-chrome
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scheme: [light, dark]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Every page, every width, axe
+        run: npm run qa
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          QA_SCHEME: ${{ matrix.scheme }}

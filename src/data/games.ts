@@ -547,7 +547,7 @@ export function mostSeen(answers: MirrorAnswer[], mine: string[] = []) {
   const count = new Map<string, number>()
   for (const a of answers) for (const v of a.seen) count.set(v, (count.get(v) ?? 0) + 1)
   const rank = (v: string) => (mine.includes(v) ? mine.indexOf(v) : 5 + VALUES.indexOf(v))
-  return [...count.entries()].sort((a, b) => b[1] - a[1] || rank(a[0]) - rank(b[0])).map(([v, n]) => ({ value: v, n }))
+  return [...count.entries()].toSorted((a, b) => b[1] - a[1] || rank(a[0]) - rank(b[0])).map(([v, n]) => ({ value: v, n }))
 }
 
 export { MIRROR_ABC }

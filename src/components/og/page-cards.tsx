@@ -86,7 +86,8 @@ function ValueChips() {
 }
 
 /** Stops on a line, left to right, each named under its stop (DESIGN.md: steps are stops on a line). */
-function Stops({ names, filled = [], className }: { names: string[]; filled?: number[]; className?: string }) {
+const NONE: number[] = []
+function Stops({ names, filled = NONE, className }: { names: string[]; filled?: number[]; className?: string }) {
   const pct = (i: number) => (i / (names.length - 1)) * 100
   return (
     <div className={cn("relative mx-6 h-[64px]", className)}>

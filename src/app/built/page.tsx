@@ -66,12 +66,13 @@ const STACK: { title: string; items: Item[] }[] = [
   {
     title: "Checks before each release",
     items: [
-      { name: "axe-core", what: "WCAG 2.1 AA on every page, light and dark.", url: "https://github.com/dequelabs/axe-core" },
+      { name: "axe-core", what: "WCAG 2.2 AA and best practice on every page, light and dark.", url: "https://github.com/dequelabs/axe-core" },
       { name: "Contrast", what: "Every text colour on every surface, light, dark and high contrast." },
-      { name: "Oxlint", version: v("oxlint"), what: "Unused code and broken hook rules.", url: "https://oxc.rs" },
+      { name: "Oxlint", version: v("oxlint"), what: "Bugs, suspicious code and slow patterns.", url: "https://oxc.rs" },
       { name: "Page checks", what: "Every page from 320 to 1280 px." },
       { name: "Behavior tests", what: "Real taps and drags, run again on the live site." },
       { name: "Lighthouse", what: "100 for accessibility, best practices and SEO.", url: "https://developer.chrome.com/docs/lighthouse" },
+      { name: "JavaScript budget", what: "What each page loads, held under a ceiling so it can only get lighter." },
       { name: "Security headers", what: "Strict CSP and HSTS, tested locally too." },
       { name: "Voice checks", what: "Bans stock marketing words." },
       { name: "Case checks", what: "Every decision lands on a real framework row, and every path through every Rewind conversation ends." },
@@ -81,7 +82,7 @@ const STACK: { title: string; items: Item[] }[] = [
   {
     title: "Hosting",
     items: [
-      { name: "Vercel", what: "Builds and serves the site. Web Analytics counts visits and a few anonymous actions, with no cookies.", url: "https://vercel.com" },
+      { name: "Vercel", what: "Builds and serves the site. Web Analytics counts visits, returns, errors and a few anonymous actions, with no cookies; Speed Insights times real page loads.", url: "https://vercel.com" },
       { name: "GitHub", what: "Holds the code. The link goes to the maker’s profile.", url: BRAND.author.url },
     ],
   },

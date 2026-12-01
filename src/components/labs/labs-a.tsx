@@ -43,7 +43,7 @@ export function EiLab() {
     return [Math.cos(a) * (R * v) / 5, Math.sin(a) * (R * v) / 5]
   }
   const poly = (vals: number[]) => vals.map((v, i) => pt(i, v).join(",")).join(" ")
-  const gaps = EI_DIMS.map((d, i) => [d, me[i] - ot[i]] as const).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+  const gaps = EI_DIMS.map((d, i) => [d, me[i] - ot[i]] as const).toSorted((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
   const set = (k: "ei" | "ei2", arr: number[], i: number, v: number) => {
     const next = [...arr]
     next[i] = v

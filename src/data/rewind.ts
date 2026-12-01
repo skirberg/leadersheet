@@ -225,6 +225,8 @@ export function talkEnding(t: Talk, picks: number[]) {
 
 /** Where the conversation stands after each turn: 0 at the start, then the running total of `open` (the trace Rewind draws). */
 export function talkWalk(t: Talk, picks: number[]) {
-  return picks.reduce<number[]>((a, p, k) => [...a, a[a.length - 1] + t.turns[k].lines[p].open], [0])
+  const walk = [0]
+  picks.forEach((p, k) => walk.push(walk[k] + t.turns[k].lines[p].open))
+  return walk
 }
 

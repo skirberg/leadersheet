@@ -1,6 +1,6 @@
 // Minimal Chrome DevTools Protocol driver: headless Chrome, real time, no extra packages.
 import { spawn } from "node:child_process"
-import { mkdtempSync, rmSync } from "node:fs"
+import { existsSync, mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
@@ -9,7 +9,14 @@ const CANDIDATES = [
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "/Applications/Chromium.app/Contents/MacOS/Chromium",
   "/usr/bin/google-chrome",
-].filter((p): p is string => !!p)
+  "/usr/bin/chromium",
+]
+// The first browser that is installed here: a listed path that does not exist is someone else's machine.
+const CHROME = CANDIDATES.find((p): p is string => !!p && existsSync(p))
+
+const fail = (m: string): never => {
+  throw new Error(m)
+}
 
 export const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
@@ -21,12 +28,14 @@ export async function launch({ port = Number(process.env.CDP_PORT ?? 9333) } = {
   const profile = mkdtempSync(join(tmpdir(), "cdp-"))
   // Chrome refuses to start as root with its sandbox on (containers and CI often run as root).
   const root = process.getuid?.() === 0 ? ["--no-sandbox"] : []
-  const proc = spawn(CANDIDATES[0], ["--headless=new", ...root, `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--hide-scrollbars", "about:blank"], { stdio: "ignore" })
+  const proc = spawn(CHROME ?? fail(`No Chrome found; set CHROME_PATH (looked in ${CANDIDATES.filter(Boolean).join(", ")})`), ["--headless=new", ...root, `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--hide-scrollbars", "about:blank"], { stdio: "ignore" })
   // A cold Chrome on a busy CI runner can take well over 12 s to open its port (PR #23's first run did), so wait up
   // to 30 s, and say what went wrong instead of failing later on a bare ECONNREFUSED.
   let exited: number | null | undefined
   proc.once("exit", (code) => (exited = code))
   let up = false
+  // exited is set by the exit listener above, between awaits; the rule cannot see that
+  // oxlint-disable-next-line no-unmodified-loop-condition
   for (let i = 0; i < 150 && exited === undefined; i++) {
     try {
       await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()
@@ -42,17 +51,17 @@ export async function launch({ port = Number(process.env.CDP_PORT ?? 9333) } = {
   }
   const target = (await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json()) as { webSocketDebuggerUrl: string }
   const ws = new WebSocket(target.webSocketDebuggerUrl)
-  await new Promise((r) => (ws.onopen = r))
+  await new Promise((r) => ws.addEventListener("open", r, { once: true }))
   let id = 0
   const pending = new Map<number, (m: CdpMessage) => void>()
   const listeners = new Set<(m: CdpMessage) => void>()
-  ws.onmessage = (m) => {
+  ws.addEventListener("message", (m) => {
     const d = JSON.parse(String(m.data)) as CdpMessage
     if (d.id && pending.has(d.id)) {
       pending.get(d.id)!(d)
       pending.delete(d.id)
     } else if (d.method) for (const fn of listeners) fn(d)
-  }
+  })
   const send = (method: string, params: Record<string, unknown> = {}) =>
     new Promise<CdpMessage>((r) => {
       const i = ++id

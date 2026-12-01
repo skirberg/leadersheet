@@ -11,7 +11,7 @@ A static Next.js site (`output: "export"`): 24 lessons, each with an interactive
 Run what CI runs, and say what you ran:
 
 ```bash
-npm run typecheck && npm run lint && npm run tokens:check && npm run contrast && npm test && npm run cases && npm run build && npm run previews && npm run voice && npm run smoke
+npm run typecheck && npm run lint && npm run tokens:check && npm run contrast && npm test && npm run cases && npm run build && npm run budget && npm run previews && npm run voice && npm run smoke
 ```
 
 Layout or page changes also need `npm run qa` (every page at 320 to 1280 px, light and dark, axe; `QA_ONLY=/a/,/b/` checks just those pages after a fix). QA sees each page once it has loaded and settled, before any tap, so check the states after a tap (a result, a reveal) yourself. It skips the share-card sources under `/og/` (pictures, not pages; `npm run brand:check` covers them). Done means seen working in the built site, not only compiled. `scripts/serve.ts` sends the production headers from `vercel.json`, so a Content-Security-Policy problem shows up as a page error in these checks.

@@ -135,12 +135,27 @@ Vote, discuss and revote has the strongest classroom evidence ([Smith 2009](http
 - a year of daily calls is generated and checked at build;
 - the smoke tests play Today's call on a fixed date.
 
+### 7. The iPhone app (after the web numbers say so)
+
+**When:** once the web has its loop: Core Web Vitals good at p75 in Speed Insights, and `Visit` showing returns within 7 days. An app multiplies a loop that works; it doesn't make one.
+
+**What it adds that the web can't:** Today's call as a home-screen widget, a review-due notification (a reminder, never a lost-streak alarm: rule 4), and Live Activities for class mode.
+
+**How it's built:**
+- SwiftUI, one codebase for iPhone and iPad.
+- The same content: `src/data/` exported to JSON at build and bundled, so a lesson is written once and sourced once.
+- The same look: the DTCG tokens (`public/tokens.json`) generated into Swift colours and type, checked for drift like `tokens.css`.
+- The same counting: one anonymous event list across web and app (the table below), sent without device IDs.
+- Progress stays on the device, as on the web.
+
 ## What we count
 
-Vercel Web Analytics: page views and these anonymous events, with no cookies and nothing that names a person. `npm test` fails if the code sends an event this table doesn't list.
+Vercel Web Analytics: page views and these anonymous events, with no cookies and nothing that names a person. `npm test` fails if the code sends an event this table doesn't list. Vercel Speed Insights: load and response times (Core Web Vitals) from real readers, per page.
 
 | Event | Sent when | Tells us |
 |---|---|---|
+| `Visit` | Once per tab: how long since this browser's last visit (new, same day, next day, 2-7, 8-30, 31+ days) | Bet 1: visitors who return within 7 days, which page views alone can't show |
+| `Error` | A script error, a failed promise or a page that broke (where, scrubbed first words, page); three a page at most | What broke, and where, before a reader tells us |
 | `Daily call` | Today's call is made (number, grade, how sure) | Bet 1: daily plays |
 | `Class mode reveal` | A class reaches the reveal | Bet 4: class sessions |
 | `Rewind` | A line is taken back in a conversation | Bet 3: rewinds per session |

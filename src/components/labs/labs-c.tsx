@@ -302,7 +302,7 @@ export function EnergyLab() {
   ENERGY_ITEMS.forEach((it, i) => {
     if (en[i]) sc[it[0]]--
   })
-  const lo = [...dims].sort((a, b) => sc[a] - sc[b])[0]
+  const lo = dims.toSorted((a, b) => sc[a] - sc[b])[0]
   return (
     <LabFrame code="Lab 12.A" title="Quick energy check">
       <p className="text-base">Tick what is true for you. Adapted for this page; the article has its own fuller audit.</p>

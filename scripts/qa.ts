@@ -1,6 +1,6 @@
 // One-command QA for the exported site. Run `npm run build` first, then `node scripts/qa.ts`.
 // Checks every page at 320, 375, 768, 1024 and 1280 px in light and dark: crashes, horizontal overflow, blocks off the page
-// grid (DESIGN.md, Grid); axe (WCAG 2.1 AA) at 1280. Each page is checked once it has loaded, its fonts are in and its
+// grid (DESIGN.md, Grid); axe (WCAG 2.2 AA and its best-practice rules) at 1280. Each page is checked once it has loaded, its fonts are in and its
 // code has gone quiet, with entrance animations at their end: the page a reader reads, on any machine.
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
@@ -30,7 +30,9 @@ const srv = await serve()
 const { page, close } = await launch()
 const problems = []
 let checks = 0
-for (const scheme of ["light", "dark"]) {
+// QA_SCHEME=dark checks one theme (CI runs the two side by side); unset, both
+const schemes = process.env.QA_SCHEME ? [process.env.QA_SCHEME] : ["light", "dark"]
+for (const scheme of schemes) {
   await page.media({ scheme })
   for (const width of [320, 375, 768, 1024, 1280]) {
     await page.size(width, 900, { mobile: width < 768 })
@@ -88,7 +90,7 @@ for (const scheme of ["light", "dark"]) {
         const still = document.createElement("style")
         still.textContent = ".reveal{animation:none!important;opacity:1!important;transform:none!important}"
         document.head.appendChild(still)
-        const a = await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } })
+        const a = await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } })
         const v = a.violations.map((x) => x.id + " (" + x.nodes.length + ")")` : "const v = []"}
         return { crash, overflow, v, offGrid }
       })()`)])

@@ -181,7 +181,7 @@ function Drill({ final = false, review = false }: { final?: boolean; review?: bo
 /* Nothing due: say when the next one is, or how review fills up. */
 function ReviewEmpty() {
   const { state } = useProgress()
-  const next = Object.values(state.review).map((r) => r.due).sort()[0]
+  const next = Object.values(state.review).map((r) => r.due).toSorted()[0]
   const when = next ? new Date(next + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) : null
   return (
     <div className="grid gap-2 rounded-2xl bg-card p-6">

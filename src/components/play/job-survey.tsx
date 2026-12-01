@@ -189,7 +189,7 @@ function JobResult({ a, onAgain, patchLab }: { a: number[]; onAgain: () => void;
   const { dims, mps, mean } = jdsScore(a)
   const bands = dims.map((v, k) => jdsBand(k, v))
   // the lever: furthest below the typical job; on a tie, autonomy and feedback first, since they multiply the rest
-  const order = dims.map((_, k) => k).sort((x, y) => bands[x].z - bands[y].z || (y >= 3 ? 1 : 0) - (x >= 3 ? 1 : 0))
+  const order = dims.map((_, k) => k).toSorted((x, y) => bands[x].z - bands[y].z || (y >= 3 ? 1 : 0) - (x >= 3 ? 1 : 0))
   const low = order[0]
   const lowBelow = bands[low].z < 0
   const normMean = JDS_NORMS.mean.reduce((s, v) => s + v, 0) / 5

@@ -44,6 +44,8 @@ const martian = Martian_Mono({
 
 import { SITE_URL } from "@/lib/site-url"
 import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Telemetry } from "@/lib/telemetry"
 
 /**
  * Browsers keep a tab icon for a long time, so the icon addresses carry a version: the hash of the icon files themselves,
@@ -126,8 +128,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </ProgressProvider>
           </MotionProvider>
         </ThemeProvider>
-        {/* Vercel Web Analytics: anonymous page views and a few custom events, no cookies. */}
+        {/* Vercel Web Analytics: anonymous page views and a few custom events, no cookies. Speed Insights: how fast pages
+            load and respond for real readers (Core Web Vitals), from the same origin. Telemetry: returns and errors. */}
         <Analytics />
+        <SpeedInsights />
+        <Telemetry />
       </body>
     </html>
   )

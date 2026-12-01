@@ -242,13 +242,13 @@ export function cultureResult(picks: string[]) {
   picks.forEach((p) => (tally[p] += 1))
   const pos = picks.reduce((a, p) => [a[0] + CULTURE_STYLES[p][0] / picks.length, a[1] + CULTURE_STYLES[p][1] / picks.length], [0, 0])
   const dist = (k: string) => Math.hypot(CULTURE_STYLES[k][0] - pos[0], CULTURE_STYLES[k][1] - pos[1])
-  const ranked = Object.keys(tally).sort((a, b) => tally[b] - tally[a] || dist(a) - dist(b))
+  const ranked = Object.keys(tally).toSorted((a, b) => tally[b] - tally[a] || dist(a) - dist(b))
   const second = ranked[1]
   const lead = leadOf(ranked, tally, cultureChances)
   // Runner-up: every style tied for second place, named only under a lead (in a spread they are the leaders).
   const next = lead && tally[second] > 0 ? ranked.filter((k) => k !== lead && tally[k] === tally[second]) : []
   // Friction: the style farthest from where your answers land, among the ones you never picked, so it can never also be the runner-up.
-  const far = ranked.filter((k) => tally[k] === 0).sort((a, b) => dist(b) - dist(a))[0] as string | undefined
+  const far = ranked.filter((k) => tally[k] === 0).toSorted((a, b) => dist(b) - dist(a))[0] as string | undefined
   return { lead, next, far, tally, ranked, pos }
 }
 
@@ -430,7 +430,7 @@ export function conflictResult(picks: string[]) {
   const tally: Record<string, number> = Object.fromEntries(Object.keys(TKI_MODES).map((k) => [k, 0]))
   picks.forEach((p) => (tally[p] += 1))
   const pos = picks.reduce((a, p) => [a[0] + TKI_MODES[p][0] / picks.length, a[1] + TKI_MODES[p][1] / picks.length], [0, 0])
-  const ranked = Object.keys(tally).sort((a, b) => tally[b] - tally[a])
+  const ranked = Object.keys(tally).toSorted((a, b) => tally[b] - tally[a])
   return { lead: leadOf(ranked, tally, conflictChances), tally, pos }
 }
 
@@ -808,7 +808,7 @@ export function styleQuizResult(id: StyleQuizId, picks: string[]) {
   const { quiz, styles } = STYLE_QUIZZES[id]
   const tally: Record<string, number> = Object.fromEntries(Object.keys(styles).map((k) => [k, 0]))
   picks.forEach((p) => (tally[p] += 1))
-  const ranked = Object.keys(tally).sort((a, b) => tally[b] - tally[a])
+  const ranked = Object.keys(tally).toSorted((a, b) => tally[b] - tally[a])
   return { lead: leadOf(ranked, tally, chancesIn(quiz)), tally }
 }
 

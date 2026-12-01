@@ -203,7 +203,7 @@ function semantic(theme: string): Map<string, Out> {
   return out
 }
 const themes = Object.fromEntries(THEMES.map((t) => [t, semantic(t)])) as Record<string, Map<string, Out>>
-const names = (t: string) => [...themes[t].keys()].sort().join(",")
+const names = (t: string) => [...themes[t].keys()].toSorted().join(",")
 for (const t of ["dark", ...THEMES.filter((x) => x.endsWith("-more"))]) if (names(t) !== names("light")) problems.push(`${t} does not have the same names as light`)
 
 /* ─────────────── Outputs ─────────────── */

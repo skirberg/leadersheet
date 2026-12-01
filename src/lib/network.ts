@@ -59,7 +59,7 @@ export function groups(ties: Ties) {
           stack.push(b)
         }
     }
-    out.push(g.sort((a, b) => a - b))
+    out.push(g.toSorted((a, b) => a - b))
   }
   return out
 }
