@@ -73,6 +73,7 @@ const STACK: { title: string; items: Item[] }[] = [
       { name: "Behavior tests", what: "Real taps and drags, run again on the live site." },
       { name: "Lighthouse", what: "100 for accessibility, best practices and SEO.", url: "https://developer.chrome.com/docs/lighthouse" },
       { name: "JavaScript budget", what: "What each page loads, held under a ceiling so it can only get lighter." },
+      { name: "CodeQL", what: "GitHub’s security scan of the code and the build workflows, on every change.", url: "https://codeql.github.com" },
       { name: "Security headers", what: "Strict CSP and HSTS, tested locally too." },
       { name: "Voice checks", what: "Bans stock marketing words." },
       { name: "Case checks", what: "Every decision lands on a real framework row, and every path through every Rewind conversation ends." },
