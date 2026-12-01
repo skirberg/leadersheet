@@ -222,7 +222,7 @@ export function recordGenerated(from: string, outputs: string[], replacePrefix?:
   const g = readGenerated()
   if (replacePrefix) for (const k of Object.keys(g)) if (replacePrefix(k)) delete g[k]
   for (const p of outputs) g[p] = { from, sha256: sha256(readFileSync(`public/${p}`)) }
-  const sorted = Object.fromEntries(Object.entries(g).toSorted(([a], [b]) => a.localeCompare(b)))
+  const sorted = Object.fromEntries(Object.entries(g).sort(([a], [b]) => a.localeCompare(b)))
   writeFileSync(GENERATED, JSON.stringify(sorted, null, 1) + "\n")
 }
 
