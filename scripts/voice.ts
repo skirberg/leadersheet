@@ -34,7 +34,7 @@ const text = (p: string) => {
 }
 
 // Copy that renders only in the browser, after a click: read from the source.
-const BROWSER_COPY = ["src/data/games.ts", "src/data/decide.ts", "src/data/cases.ts", "src/lib/team-math.ts", "src/lib/sheet.ts", "src/components/play", "src/components/sheet", "src/components/learn"]
+const BROWSER_COPY = ["src/data/games.ts", "src/data/quizzes.ts", "src/data/case-core.ts", "src/data/decide.ts", "src/data/cases.ts", "src/lib/team-math.ts", "src/lib/sheet.ts", "src/components/play", "src/components/sheet", "src/components/learn"]
 const sources: string[] = []
 for (const p of BROWSER_COPY) {
   if (!statSync(p).isDirectory()) sources.push(p)

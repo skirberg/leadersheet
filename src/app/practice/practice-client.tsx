@@ -152,6 +152,7 @@ function Drill({ final = false, review = false }: { final?: boolean; review?: bo
         <div className="h-full origin-left bg-foreground transition-transform duration-(--dur-ui) ease-(--ease-draft)" style={{ transform: `scaleX(${i / qs.length})` }} />
       </div>
       <Question
+        level={2}
         key={qid + i}
         q={q}
         qid={qid}

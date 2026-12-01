@@ -1,6 +1,6 @@
 // Performance budget for the exported site: the JavaScript each page loads before it can be used, gzipped, the way a
 // reader's phone receives it. Run after `npm run build`. A ratchet, not a target: the limits sit just above what the
-// site ships today (1 December 2026: a 219 KB shared base, 353 KB for the heaviest lesson), so nothing grows by
+// site ships today (1 December 2026: a 180 KB shared base, 314 KB for the heaviest lesson), so nothing grows by
 // accident. Lower them when a change makes the site lighter; raising one is a decision to write down in the commit.
 import { gzipSync } from "node:zlib"
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
@@ -8,9 +8,9 @@ import { join } from "node:path"
 
 const KB = 1024
 // The framework, the header, the footer and the command menu: what every page pays before its own code.
-const BASE_LIMIT = 235 * KB
+const BASE_LIMIT = 190 * KB
 // Any one page: its base plus its model, games and case.
-const PAGE_LIMIT = 375 * KB
+const PAGE_LIMIT = 330 * KB
 
 if (!existsSync("out/index.html")) {
   console.error("No out/ folder: run `npm run build` first.")
@@ -33,7 +33,9 @@ const size = (src: string) => {
   if (!gz.has(src)) gz.set(src, gzipSync(readFileSync(join("out", src)), { level: 9 }).length)
   return gz.get(src)!
 }
-const scripts = (html: string) => new Set([...html.matchAll(/<script[^>]+src="(\/_next\/[^"]+\.js)"/g)].map((m) => m[1]))
+// Modern browsers skip a noModule script (Next's legacy polyfills), so it isn't part of what a reader downloads.
+const scripts = (html: string) =>
+  new Set([...html.matchAll(/<script([^>]+)>/g)].filter((m) => !/\bnoModule\b/i.test(m[1])).map((m) => /src="(\/_next\/[^"]+\.js)"/.exec(m[1])?.[1]).filter((x): x is string => !!x))
 
 const rows = pages.map((p) => {
   const s = scripts(readFileSync(p, "utf8"))

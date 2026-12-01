@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { ArrowUpRight, Check as CheckIcon, ChevronDown, X } from "lucide-react"
 import type { Framework } from "@/data/course"
-import { GRADE_LABEL, type Grade } from "@/data/cases"
+import { GRADE_LABEL, type Grade } from "@/data/case-core"
 import { rowParts } from "@/lib/rail"
 import { cn } from "@/lib/utils"
 

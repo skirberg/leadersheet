@@ -31,7 +31,7 @@ Layout or page changes also need `npm run qa` (every page at 320 to 1280 px, lig
 ## Map
 
 - Plan: `docs/PLAN.md`: where the product stands, the bets in order with their evidence and metric, and how a week of work runs. Read it before proposing work.
-- Content: `src/data/` (`course.json`, `cases.ts`, `labs.ts`, `games.ts`, `results.ts`, `daily.ts`, `jds.ts`, `rewind.ts`, `brs.ts`; network constraint in `src/lib/network.ts`). Every check option has a `not` line saying why it is wrong; Rewind conversations are walked path by path in `npm run cases`.
+- Content: `src/data/` (`course.json`, `cases.ts` (types and grade labels in `case-core.ts`), `quizzes.ts`, `labs.ts`, `games.ts`, `results.ts`, `daily.ts`, `jds.ts`, `rewind.ts`, `brs.ts`; network constraint in `src/lib/network.ts`). Every check option has a `not` line saying why it is wrong; Rewind conversations are walked path by path in `npm run cases`.
 - Models: `src/components/labs/`; lesson page: `src/app/learn/[id]/page.tsx`
 - Frameworks: `src/app/frameworks/`; search and structured data: `src/lib/seo.ts`
 - Brand presets: `src/brand/`; checks and tools: `scripts/`

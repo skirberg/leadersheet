@@ -19,12 +19,15 @@ export function Question({
   qid,
   onAnswer,
   index,
+  level = 3,
 }: {
   q: Check
   qid: string
   /** ok: the answer was right; sure: 0 sure, 1 fairly sure, 2 guessing (SURE in daily.ts) */
   onAnswer?: (ok: boolean, sure: number) => void
   index?: number
+  /** The question's heading level: 3 under a lesson's section heading, 2 where it sits right under the page's h1 */
+  level?: 2 | 3
 }) {
   const [pick, setPick] = React.useState<number | null>(null)
   const [sure, setSure] = React.useState<number | null>(null)
@@ -34,6 +37,7 @@ export function Question({
   const done = sure !== null && pick !== null
   const ok = pick === q.a
   const id = `q-${qid}`
+  const H = level === 2 ? "h2" : "h3"
 
   const decide = (s: number) => {
     if (pick === null) return
@@ -48,9 +52,9 @@ export function Question({
   const head = (
     <div className="grid gap-2">
       {index != null && <span className="label-mono">Question {index + 1}</span>}
-      <h3 id={`${id}-q`} className="t-question">
+      <H id={`${id}-q`} className="t-question">
         {q.q}
-      </h3>
+      </H>
     </div>
   )
 

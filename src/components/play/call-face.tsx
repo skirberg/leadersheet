@@ -1,5 +1,5 @@
 import type * as React from "react"
-import type { Case } from "@/data/cases"
+import type { Case } from "@/data/case-core"
 import { CASES } from "@/data/cases"
 import { callScript } from "@/data/daily"
 import { cn } from "@/lib/utils"
