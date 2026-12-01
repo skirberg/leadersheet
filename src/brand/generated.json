@@ -1,374 +1,374 @@
 {
  "apple-touch-icon.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "9d77575f98780c42686e2d05ebece4fec38854dda430c19d9fb2b05ed665557b"
  },
  "brand/colors/colors.md": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "eeb77f2bb292ffefa29f7c4cd2d58870cf157970f2d0250e489eba973637bbb1"
  },
  "brand/colors/tokens.css": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "bc458c3d2919541e5662a54c982c7b48caba96aca9425e68f645688d22031015"
  },
  "brand/colors/tokens.json": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "35bdb72e8d4d7e0351c859ace08207bb517446d6b35dd3df08158003423c0dc0"
  },
  "brand/email/signature-logo@2x-transparent.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "447119a57e1bb31bd1f8f098ea81e9ec912023d7a1da5927d619b8bb0e3743c3"
  },
  "brand/email/signature-logo@2x.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "fdf1615a9dcce3c723a0e4b51e9f1c503d32af5559b8773fb9132f23f54a3f44"
  },
  "brand/logo/leadersheet-lockup-black-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "849212eddebb974a10add12754808b7d9509eb52c7168370cbdd2fa2964a3bd0"
  },
  "brand/logo/leadersheet-lockup-black-2048.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "dcaca687f01068e01955dec9a256277151b0780f9612d5fdf748cf1f42a2be4c"
  },
  "brand/logo/leadersheet-lockup-black-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "5af6dff1e711374213c05a138b590efb7542b1895c3aebf2ba8df9bd7466c1bb"
  },
  "brand/logo/leadersheet-lockup-black.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "72325f6098193fca14d3f1ecff03ec088ce77012dcf33a912b2dceebc800f7a6"
  },
  "brand/logo/leadersheet-lockup-color-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "ec3665d3458bb9ee8b5d9dba60dcea8205f4f93a398ac85daec71ab2bc527694"
  },
  "brand/logo/leadersheet-lockup-color-2048.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "85da1e30a20e44d33f4f9a4fe00736437167e580390ea2f3a596e991a40479db"
  },
  "brand/logo/leadersheet-lockup-color-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "d40296847b665e9667410386fe3472dabb7351ef3d9268b2d143ccc0b288e261"
  },
  "brand/logo/leadersheet-lockup-color.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "1763fbeaa47ec116ac249e8d9745f419931b06bc45091458deb15aa01940be9e"
  },
  "brand/logo/leadersheet-lockup-reversed-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "45251e241b080c75197478d5fa72a27709c3bf352e479b3cfaa99415f7f228be"
  },
  "brand/logo/leadersheet-lockup-reversed-2048.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "f96afb34c9a521b3d82d543dfbad5053a02c53fa47e08576eaaeac84601730b3"
  },
  "brand/logo/leadersheet-lockup-reversed-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "8ee3d2aba68224946abd031875bc9f447bd5e854e3ea6df937eba06ee20d6f1b"
  },
  "brand/logo/leadersheet-lockup-reversed.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "5ff5dda8d253730e014f77182ad88b665e21bad507d1267b969cfa4806fe23d9"
  },
  "brand/logo/leadersheet-lockup-white-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "93c5e6cced3769b492b1f337548231a7445b5839dcbe38deb13356b63642e213"
  },
  "brand/logo/leadersheet-lockup-white-2048.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "1b79f4da8e3eeb161a6971cc0162d4c7cced46416daf6f14c41e85958c95e384"
  },
  "brand/logo/leadersheet-lockup-white-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "51626eff0b86974d8a4ff37a1784affccddadc29bb73784e0db99cab10e9352e"
  },
  "brand/logo/leadersheet-lockup-white.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "a433e8e63b5edc93c42a5b057ff0ec8922306d2f2aed124d3c72843f7f2481cc"
  },
  "brand/logo/leadersheet-wordmark-black-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "ecbcaee73cca22f31ce60aea219a8e7171c47ba9137e94ee7017f7ed2c809ee0"
  },
  "brand/logo/leadersheet-wordmark-black-2048.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "f247196af39b14ecba04534ce864f0b4d189fd4e8b8ba89a563d4277c5fcc40c"
  },
  "brand/logo/leadersheet-wordmark-black-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "a28ef3815ccde7173649dd909e40c83a4ad7c06abe31a89b48b3fd978d852068"
  },
  "brand/logo/leadersheet-wordmark-black.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "d4185cf1ac4df66e573dd8b02eb9ab3c4a1f8cb15b0d759cc22ab66f475388f2"
  },
  "brand/logo/leadersheet-wordmark-color-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "ecbcaee73cca22f31ce60aea219a8e7171c47ba9137e94ee7017f7ed2c809ee0"
  },
  "brand/logo/leadersheet-wordmark-color-2048.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "f247196af39b14ecba04534ce864f0b4d189fd4e8b8ba89a563d4277c5fcc40c"
  },
  "brand/logo/leadersheet-wordmark-color-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "a28ef3815ccde7173649dd909e40c83a4ad7c06abe31a89b48b3fd978d852068"
  },
  "brand/logo/leadersheet-wordmark-color.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "d4185cf1ac4df66e573dd8b02eb9ab3c4a1f8cb15b0d759cc22ab66f475388f2"
  },
  "brand/logo/leadersheet-wordmark-reversed-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "111bc3a3aef5fa9eae98e801c8ba9c7b42d5e2af42662fc7076e75afba5ea7c5"
  },
  "brand/logo/leadersheet-wordmark-reversed-2048.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "3208651a1d99090f1d6923430754ae21b8e57d01071f6fcbb607657243e1ef17"
  },
  "brand/logo/leadersheet-wordmark-reversed-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "ec858a5251e8741a2b028869b88a1d48ec0330186c855ccd239f751011ea24ee"
  },
  "brand/logo/leadersheet-wordmark-reversed.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "926d95d8d649bfc7eab9f29c5c233763e331734fcba56173fb22321597c29941"
  },
  "brand/logo/leadersheet-wordmark-white-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "0fed25d25dc3a6a4a1d5fda6fad5205adea9ac379d0eb0c1a5647c8ca49355ff"
  },
  "brand/logo/leadersheet-wordmark-white-2048.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "b74efaeb836bf7a9f2a27788b8e682f85d691de1b34da1de5a8f8d3aa54373bd"
  },
  "brand/logo/leadersheet-wordmark-white-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "e8b1948ddcc481666fd88b7ac9ada103f62d89e09a0ba05117c42f7947a13461"
  },
  "brand/logo/leadersheet-wordmark-white.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "433e6958d68c8eb0570466bb8791d37d741d645d23df91be0e63f2a552d6ff3d"
  },
  "brand/mark/leadersheet-mark-black-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "9a3e67578a2e8a06680fdd4c509a3b49dc1750a6cc57cdccf47e722952e7a441"
  },
  "brand/mark/leadersheet-mark-black-128.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "e8ee57e482e5b9ae427827f7de009d046f1772b451667943cbaf690102bfa720"
  },
  "brand/mark/leadersheet-mark-black-256.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "4216628e4501eb60347b94a471005ac0909a2c03d99ff34b99e508876fa99cdd"
  },
  "brand/mark/leadersheet-mark-black-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "b12b158f823d0493f3e1dedce970cda2a0b8f72edde6cdd1a90cd261fbda371d"
  },
  "brand/mark/leadersheet-mark-black-64.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "70c9d627f95bbf97cbca0e15fddaa5973bb4c00e4c823ae9d3e2d32fea83bcf9"
  },
  "brand/mark/leadersheet-mark-black.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "47477904e553281eac7c92962ad8cb7e59670017f5e9b7de617bc9e61d415342"
  },
  "brand/mark/leadersheet-mark-color-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "a5377b88b2abf49d9f04d701a23c8452296e214b22c7c7a0a17df542b99da1a5"
  },
  "brand/mark/leadersheet-mark-color-128.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "16db67d685db471add77ddcbae5d3e5f0e388a27386c1a0b0bd90b4be86cc260"
  },
  "brand/mark/leadersheet-mark-color-256.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "57208bb67ac6234f84b551f698ff51083eaf1bd2f7dbd5d66a052594c0028f2b"
  },
  "brand/mark/leadersheet-mark-color-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "dd908ac65c04a11ea74b2698b618e51da8fa9c15a33d6bb5b22843da82f50428"
  },
  "brand/mark/leadersheet-mark-color-64.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "967e93fdbeb72730375476d5332b9296ae5cdfa3fe2e8cadfb219303a702a22a"
  },
  "brand/mark/leadersheet-mark-color.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "d8ef78d222353a6ae6db87ce40aeb28cce672f887d2969e119d77f4384c28415"
  },
  "brand/mark/leadersheet-mark-reversed-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "7bda1a404969426f5b9bff6c24cb731de959b96cec897822e57e356aa4b74f32"
  },
  "brand/mark/leadersheet-mark-reversed-128.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "57eb9269484499eb7cc4126f30d2541c5783d38849d88807aa69ce66266ca3b9"
  },
  "brand/mark/leadersheet-mark-reversed-256.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "2ac1711b9c5cb81a32f7a7bf08ffa389a0f872f1112edbe5170a48edfa115f2f"
  },
  "brand/mark/leadersheet-mark-reversed-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "fe27d1d86ac55a84650a9dcf0d30a43adc634745509cec403f01170458530c72"
  },
  "brand/mark/leadersheet-mark-reversed-64.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "a791b9e9590181bbab64a5892e0347e6222da14a16ac9a967c4b5d06b1d1188f"
  },
  "brand/mark/leadersheet-mark-reversed.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "c1b2205a28fb28cd916f85dd76c820a91ca8a7675f70b0c6572557f67d8f4ccc"
  },
  "brand/mark/leadersheet-mark-tile-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "299917cfb7bb0e585ef50594a152effcdc039f3e0e2bb8ab01dadcb36852331b"
  },
  "brand/mark/leadersheet-mark-tile-128.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "158a4204eaf2def2afe2f294fab60d0e99653a5b18a278add82f7e42e192bcbd"
  },
  "brand/mark/leadersheet-mark-tile-256.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "664d59cd760c7a4640d5549a1f81a29a9e2431415638c180287ff335965c115f"
  },
  "brand/mark/leadersheet-mark-tile-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "1dba7fd99dd46132e20b0c09d36c45596885793fbd762726f393c04c128b5626"
  },
  "brand/mark/leadersheet-mark-tile-64.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "92b44ba8b29ceec482486f498f131ef925a127bebcd07761ddff1942b5e03f2d"
  },
  "brand/mark/leadersheet-mark-tile.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "00310990560a21121626d1a7e5fa01d269195308e35e5ad5001240faa52445e2"
  },
  "brand/mark/leadersheet-mark-white-1024.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "5dce9b731e1c58add4704cc29cc0aa8f5a4f6edbf831f8449b2137edb347e535"
  },
  "brand/mark/leadersheet-mark-white-128.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "596a379164bc3176b9aa10a14604fce7227958a410a7b7dfeca194b2fac7bffb"
  },
  "brand/mark/leadersheet-mark-white-256.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "cc028ca48aa34bb04a40e4862104b4749d9655de43b2cf7274e2567f85b55323"
  },
  "brand/mark/leadersheet-mark-white-512.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "c4cb25b751a307ce10c73c54a65afd276672ba5eb1b3e8d87dfe3ce34c91663b"
  },
  "brand/mark/leadersheet-mark-white-64.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "eac4602cd8308dcc5af71a3ffec7f2913511995dbc498ec519bc6ad4ba7ee3f1"
  },
  "brand/mark/leadersheet-mark-white.svg": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "acef3e4f1d8f651b1e9c30a26502257a3210abd6aeae6531eafb7ed63b6e5250"
  },
  "brand/social/avatar-400.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "ab37e116f517f9caf4ecd7310e24461ced65d308ceafcc06f94b6bf16e2efd26"
  },
  "brand/social/avatar-800.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "a188f9ec8dbc4f4caf53a7db0596e4fa7a59cc9f1791adfe25d50e26306d37c1"
  },
  "brand/social/github-social-1280x640-dark.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "a81f44e08931c74917238e74ca6193eeb179dbca72f1733420445aa7663f6d0d"
  },
  "brand/social/github-social-1280x640.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "3807093c8d7c8be7962f09fd0a39db70df4c0f0878c961c6c26e6777e87ec5a5"
  },
  "brand/social/instagram-1080x1080.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "3ca66ce9c3ab25d5c3dad5d66255b651982a4e634abdd60eaf681fb88a213205"
  },
  "brand/social/instagram-1080x1350.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "8f3111bca94b24124164d6d782f0de14337bb94c677e33c72d6baa48fcf88eba"
  },
  "brand/social/linkedin-banner-1584x396-dark.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "0752ef82afaf8a20a62ef293337050b195e88620fd369e9720a2791154a6e35f"
  },
  "brand/social/linkedin-banner-1584x396.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "0b091bf31357a2bb3c387281c1f852f71beb77c7e4019efc538edfb62b79dd5d"
  },
  "brand/social/linkedin-cover-1512x256-dark.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "0b22443f1ea33730bdcf9411da7ba6afdd4c205c1bc6169f8ae34d36a14ed99d"
  },
  "brand/social/linkedin-cover-1512x256.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "1981adda3cfe91ae77a1598b7033704c874f09f69f9e2343dc9090388a4018d8"
  },
  "brand/social/story-1080x1920.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "6fcf3381b520cb3e35a9a971ea4486b04d70cc8a417752e95d5c74895faa2d1b"
  },
  "brand/social/x-header-1500x500-dark.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "d81d61e0ffe49c067b997014f3c6464560949fe7b092e3e4c0a72fffbc052125"
  },
  "brand/social/x-header-1500x500.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "3272a725fca564849efa86100c6798f8caeca049364390f8177f670806b82aa2"
  },
  "brand/social/youtube-banner-2560x1440-dark.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "57e3c9188cc2e624109b517b1c30d0fa4e519df05685261b2b717e00a77d7b73"
  },
  "brand/social/youtube-banner-2560x1440.png": {
-  "from": "22d9607e6694c65be3c4d8d17ee75c2bed334b486bda8a40a7bd2be35dd5b570",
+  "from": "532178fbc9c418b40e580d68cadb8f7eef44826f66696d201e4f51c173d7ad85",
   "sha256": "fce3a9dbb14128f44a8e80a3cbbfe6d1ebeada2cc16fbbcfcf9d74027a6490d4"
  },
  "favicon.ico": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "60babb1f3ca63e3fb4b70106dee830efbdb1f5934c7100cdc2e58cbaeed0f573"
  },
  "icon.svg": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "dbb7d01e0667603a7d2c4a7d0d2cad68fdf82649ae7268f8084b1471835c753a"
  },
  "icons/icon-1024.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "dfb3d7a572a1be0dd82c5f6016bf8f4b900aeed0ace024cb44072018964c9cb9"
  },
  "icons/icon-192.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "034bc788cdf1b301cafd654241cb99d6358b4b1a3103ee7a9716b589bd00a688"
  },
  "icons/icon-512.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "c65398ab113ba4fac5fa6c6f79cab0482c6b577bbd1596a943f0b730560dcf77"
  },
  "icons/icon-maskable-512.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "c65398ab113ba4fac5fa6c6f79cab0482c6b577bbd1596a943f0b730560dcf77"
  },
  "icons/shortcut-learn.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "afc7278d196529b0ac0ad11e3e11a980f80beeb1f4aea6c872f3f17df106884a"
  },
  "icons/shortcut-play.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "209fc3dfc9f6e58256e3c45f9d115370843486481aef78a1ab08943750a78a3a"
  },
  "icons/shortcut-practice.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "53ef3fab2961bb0cf9bb875edc98742a70112243be349e872d12e83171dfa1b6"
  },
  "icons/shortcut-today.png": {
-  "from": "74c2a9db6b0913e03c8189a6995282bd8d42448cd1a6d7beeb8556e1c2025919",
+  "from": "504603dd18af67d17a1ff59c7d1bfc6260e2a298ea28866db44663fc32682c32",
   "sha256": "3e5b16a8c32125d6dd424ccedd2e064b95dd1888123d58b4a3b861e4c603b57a"
  },
  "og.png": {

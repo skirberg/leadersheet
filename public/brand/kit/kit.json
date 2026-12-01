@@ -1,11 +1,15 @@
 {
-  "generator": "brand-kit 1.0.2",
+  "generator": "brand-kit 1.0.7",
   "brand": "Leadersheet",
   "files": {
     "public/apple-touch-icon.png": "9d77575f98780c42686e2d05ebece4fec38854dda430c19d9fb2b05ed665557b",
     "public/brand/kit/apple/leadersheet-background.svg": "4debb75555e760b399d2a2a07480c821b56714058c4a4dda1342a15d76c5de88",
+    "public/brand/kit/apple/leadersheet-dark.png": "dfb3d7a572a1be0dd82c5f6016bf8f4b900aeed0ace024cb44072018964c9cb9",
     "public/brand/kit/apple/leadersheet-foreground.svg": "62633a54a28324ec3500fad41a291739773fd8c10979785c98f3461e6e4b3c5b",
     "public/brand/kit/apple/leadersheet-tinted.png": "879efa0f8da2ed25c808be59d2259940a21e9d362684eeada3326d1755f1dcd3",
+    "public/brand/kit/apple/leadersheet.icon/Assets/dot-bar.svg": "c9c8c395c232baac1480b9bc69d6a6d239764b409899288fadfa98d703a01419",
+    "public/brand/kit/apple/leadersheet.icon/Assets/mark.svg": "9be01a286a24f5678ee2a8a9875ff9627120032f0b8fb85cf4e8236315e2698f",
+    "public/brand/kit/apple/leadersheet.icon/icon.json": "af622f125a65ce3c963ff237af217cac72eba60bacdcea206227d783bd72d26c",
     "public/brand/kit/icon/leadersheet-avatar-400.png": "ab37e116f517f9caf4ecd7310e24461ced65d308ceafcc06f94b6bf16e2efd26",
     "public/brand/kit/icon/leadersheet-icon-default.png": "dfb3d7a572a1be0dd82c5f6016bf8f4b900aeed0ace024cb44072018964c9cb9",
     "public/brand/kit/icon/leadersheet-icon-default.svg": "715e323a8c736355411806cdbe38de46d3f7faceec4a481080a98095c6ab588a",
