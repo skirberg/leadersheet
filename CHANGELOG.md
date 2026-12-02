@@ -2,6 +2,10 @@
 
 What changed on leadersheet.io, newest first.
 
+## 30 November 2026
+
+- **The icons come from one mark.** The app icon, favicons, manifest icons and avatars are drawn from one master mark and one token file, and the site serves the kit's own files, so they cannot drift apart. They look as before: the kit's icon matches the old one pixel for pixel. The maskable icon is now its own file, checked to keep the sheet inside the circle a launcher crops to, instead of a copy of the 512 px icon. New in the kit at [/brand/kit/](https://leadersheet.io/brand/kit/README.md): square 1024 art and layers for Apple's Icon Composer, a tinted version, and the mark alone in colour, black and white, with the answer dot and question line cut out.
+
 ## 22 November 2026
 
 - **Fixed: four lessons' checklists had no names until the page's code ran.** Since the move to Base UI, a checkbox is a span, and its label names it only once the code arrives. A screen reader on a slow phone met 33 unnamed boxes in Collaborative decision making, Integrating it all, Influence and driving change and Leading through design. Each box now carries its name in the page as sent.

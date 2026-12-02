@@ -5,11 +5,15 @@
 //   3. The kit's mark is the favicon's drawing: LogoMark (logo.tsx) and favicon.svg have not drifted apart.
 //   4. The maskable icon keeps its drawing inside the central 80% circle.
 //   5. kit.json lists every kit file with the sha256 of the file the site serves, and kit.zip holds exactly those files.
+//   6. With a brand kit (scripts/brand-kit.mjs): every kit file and site icon is what the kit's sources make, and the
+//      kit draws the preset's app-icon.svg pixel for pixel and its favicon.svg up to the rounded corners' edge pixels.
 // usage: node scripts/brand-check.ts              (the build in out/)
 //        node scripts/brand-check.ts --live <url> (the live site: every file in its kit.json, the icons and the share card)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import { execFileSync } from "node:child_process"
+import { Resvg } from "@resvg/resvg-js"
 import { join } from "node:path"
-import { activePreset, brandOf, cleanSvg, hexOf, inputsOf, kitFiles, publicPath, readGenerated, readTokens, sha256, sourceArt, zipNames, presetDir } from "./brand-kit-lib.ts"
+import { activePreset, brandOf, cleanSvg, hexOf, inputsOf, kitFiles, kitSources, publicPath, readGenerated, readTokens, sha256, sourceArt, zipNames, presetDir } from "./brand-kit-lib.ts"
 import { KIT_DIR } from "../src/brand/kit.ts"
 import { decodePng, pngSize } from "./png.ts"
 
@@ -71,7 +75,29 @@ if (live > -1) {
   for (const [route, p] of cards) stale(`share card ${p}`, [p], inputsOf.og(route), "npm run og")
   const kitOwn = kitFiles(BRAND.id).filter((k) => !k.served).map(publicPath)
   stale("brand kit", kitOwn, inputsOf.kit(preset), "npm run brand:kit")
-  if (existsSync("public/icon.svg") && readFileSync("public/icon.svg", "utf8") !== readFileSync(`${presetDir(preset)}/favicon.svg`, "utf8")) fail("public/icon.svg is not the preset's favicon.svg")
+  const kit = kitSources(preset)
+  if (!kit && existsSync("public/icon.svg") && readFileSync("public/icon.svg", "utf8") !== readFileSync(`${presetDir(preset)}/favicon.svg`, "utf8")) fail("public/icon.svg is not the preset's favicon.svg")
+
+  // 6. The brand kit: its files and the site icons it writes match its sources, and it draws the preset's own icons.
+  if (kit) {
+    try {
+      execFileSync("node", ["scripts/brand-kit.mjs", "--check", "--tokens", kit.tokens], { stdio: ["ignore", "ignore", "pipe"] })
+    } catch (e) {
+      fail(String((e as { stderr?: Buffer }).stderr ?? e).trim())
+    }
+    const draw = (svg: string) => new Resvg(svg, { fitTo: { mode: "width", value: 512 } }).render().pixels
+    const same = (a: string, b: string) => {
+      const x = draw(readFileSync(a, "utf8")), y = draw(readFileSync(b, "utf8"))
+      let n = 0
+      for (let i = 0; i < x.length; i++) if (Math.abs(x[i] - y[i]) > 2) n++
+      return n
+    }
+    // The favicon's rounded corners are drawn at two scales, so a few edge values may differ; the drawing may not.
+    const fav = same(`${presetDir(preset)}/favicon.svg`, "public/brand/kit/web/icon.svg")
+    if (fav > 200) fail(`the kit's icon.svg and ${presetDir(preset)}/favicon.svg differ in ${fav} values: measure the mark again (kit/brand.tokens.json)`)
+    const app = same(`${presetDir(preset)}/app-icon.svg`, `public/brand/kit/icon/${BRAND.id}-icon-default.svg`)
+    if (app > 0) fail(`the kit's icon and ${presetDir(preset)}/app-icon.svg differ in ${app} values: measure the mark again (kit/brand.tokens.json)`)
+  }
 
   // 2. Icons the site names exist in the build, are generated, and are the size they say.
   const home = readFileSync("out/index.html", "utf8")
