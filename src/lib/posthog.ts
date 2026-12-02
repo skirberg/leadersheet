@@ -53,6 +53,13 @@ export function startPostHog(): Promise<PostHogClient | null> {
           if (bag) for (const k of URL_PROPS) if (k in bag) bag[k] = withoutHash(bag[k])
         return event
       },
+      // The site's URLs end in a slash, so Vercel redirects /relay/array/<token>/config to .../config/ before the
+      // rewrite runs, and PostHog answers that with a 404 (no replays, no Web Vitals). A path with an extension is
+      // never redirected: ask for config.json, and vercel.json maps it back to PostHog's /config.
+      rewriteRequestPath: (url) => {
+        if (/\/array\/[^/]+\/config$/.test(url.pathname)) url.pathname += ".json"
+        return url
+      },
       loaded: (ph) => attachPostHog(ph),
     })
     return posthog

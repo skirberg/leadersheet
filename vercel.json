@@ -248,6 +248,10 @@
       "destination": "https://us-assets.i.posthog.com/static/:path"
     },
     {
+      "source": "/relay/array/:token/config.json",
+      "destination": "https://us-assets.i.posthog.com/array/:token/config"
+    },
+    {
       "source": "/relay/array/:path(.*)",
       "destination": "https://us-assets.i.posthog.com/array/:path"
     },
