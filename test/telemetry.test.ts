@@ -37,3 +37,12 @@ test("every URL PostHog records loses its # part, where a name can travel", asyn
   assert.equal(withoutHash("#n=Sam"), "#n=Sam", "only full URLs are touched")
   assert.equal(withoutHash(42), 42)
 })
+
+test("shared links say they were shared, and what, and keep their #data at the end", async () => {
+  const { shareLink, campaignOf } = await import("../src/lib/share-link.ts")
+  assert.equal(shareLink("/today/", "https://leadersheet.io"), "https://leadersheet.io/today/?utm_source=share&utm_campaign=today")
+  assert.equal(shareLink("/play/mirror/#v=abcde&n=Sam", "https://leadersheet.io"), "https://leadersheet.io/play/mirror/?utm_source=share&utm_campaign=mirror#v=abcde&n=Sam")
+  assert.equal(campaignOf("/play/results/culture/caring/"), "culture-result")
+  assert.equal(campaignOf("/play/bias/"), "bias")
+  assert.equal(campaignOf("/sheet/#c=1"), "sheet")
+})

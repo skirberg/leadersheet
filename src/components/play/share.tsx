@@ -1,6 +1,7 @@
 "use client"
 
 import { track } from "@/lib/analytics"
+import { shareLink } from "@/lib/share-link"
 import * as React from "react"
 import { Check as CheckIcon, Download, Share2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -13,7 +14,7 @@ export function ShareResult({ text, path, image, fileName }: { text: string; pat
   const [status, setStatus] = React.useState<"" | "copied" | "shared" | "manual">("")
   const [link, setLink] = React.useState("")
   const share = async () => {
-    const url = new URL(path, window.location.origin).toString()
+    const url = shareLink(path)
     setLink(url)
     try {
       if (navigator.share) {

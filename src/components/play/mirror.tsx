@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { track } from "@/lib/analytics"
+import { shareLink } from "@/lib/share-link"
 import { ArrowRight, Check as CheckIcon, RotateCcw, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -118,7 +119,7 @@ export function MirrorInvite({ ranked }: { ranked: string[] }) {
           text="What do I value? Pick the five you see in me, then see mine."
           url={() => {
             keepName()
-            return `${location.origin}/play/mirror/${mirrorHash(ranked, name)}`
+            return shareLink(`/play/mirror/${mirrorHash(ranked, name)}`)
           }}
           event="Mirror sent"
         />
@@ -245,7 +246,7 @@ export function MirrorGame() {
               text={`I see in you: ${picked.join(", ")}. ${match.length} of 5 match yours.`}
               url={() => {
                 keepMe()
-                return `${location.origin}/sheet/${mirrorBackHash(picked, link.five, me)}`
+                return shareLink(`/sheet/${mirrorBackHash(picked, link.five, me)}`)
               }}
               event="Mirror answer sent"
             />

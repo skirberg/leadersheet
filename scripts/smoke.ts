@@ -494,7 +494,9 @@ try {
   await waitFor(`!!${btn("Link copied")} || !!${btn("Sent")} || !!document.querySelector('input[aria-label="Sheet link"]')`, 4000)
   const given = await page.eval(`document.querySelector('input[aria-label="Sheet link"]')?.value || navigator.clipboard.readText().catch(() => "")`)
   const url = /https?:\S+/.exec(given ?? "")?.[0] ?? ""
-  check(url.includes("/sheet/#sheet=1"), "Send my sheet gives a link that carries the sheet", url.slice(0, 90))
+  // the link is tagged as a share (src/lib/share-link.ts); the sheet itself rides after the #
+  const sheetLink = url ? new URL(url) : null
+  check(!!sheetLink && sheetLink.pathname === "/sheet/" && sheetLink.hash.startsWith("#sheet=1") && sheetLink.searchParams.get("utm_source") === "share", "Send my sheet gives a link that carries the sheet", url.slice(0, 110))
   // Read as an image, the way Save image and the share sheet use it (the CSP lets images, not fetch, read blob: URLs).
   const img = await waitFor(`!!document.querySelector('a[download="leadersheet-sheet.png"]')`, 6000)
   const size = img ? await page.eval(`new Promise((done) => { const i = new Image(); i.onload = () => done(i.naturalWidth + "x" + i.naturalHeight); i.onerror = () => done("failed to load"); i.src = document.querySelector('a[download="leadersheet-sheet.png"]').href })`) : ""
