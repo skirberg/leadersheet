@@ -1,6 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
+import { track } from "@vercel/analytics"
 import { FileText } from "lucide-react"
 import {
   CommandDialog,
@@ -34,7 +35,9 @@ function byWords(value: string, search: string, keywords?: string[]) {
 export default function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
   const router = useRouter()
 
+  // Counts what kind of place search leads to (a lesson, a framework, a game, a page), never what was typed.
   const go = (href: string) => {
+    track("Search used", { to: href.startsWith("/learn/") ? "lesson" : href.startsWith("/frameworks/") ? "framework" : href.startsWith("/play/") ? "game" : "page" })
     onOpenChange(false)
     router.push(href)
   }

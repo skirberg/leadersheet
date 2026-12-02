@@ -156,6 +156,8 @@ Vercel Web Analytics: page views and these anonymous events, with no cookies and
 |---|---|---|
 | `Visit` | Once per tab: how long since this browser's last visit (new, same day, next day, 2-7, 8-30, 31+ days) | Bet 1: visitors who return within 7 days, which page views alone can't show |
 | `Error` | A script error, a failed promise or a page that broke (where, scrubbed first words, page); three a page at most | What broke, and where, before a reader tells us |
+| `Practice finished` | A drill, the final test or a review set ends (mode, score) | Bet 2: reviews done |
+| `Search used` | A search result is opened (lesson, framework, game or page; never the words typed) | Whether people find things by search |
 | `Daily call` | Today's call is made (number, grade, how sure) | Bet 1: daily plays |
 | `Class mode reveal` | A class reaches the reveal | Bet 4: class sessions |
 | `Rewind` | A line is taken back in a conversation | Bet 3: rewinds per session |

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { track } from "@vercel/analytics"
 import { ArrowLeft, ArrowRight, Check as CheckIcon, RotateCcw, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -116,6 +117,13 @@ function Drill({ final = false, review = false }: { final?: boolean; review?: bo
   React.useEffect(() => {
     if (ready) start()
   }, [ready, start])
+  // One event per finished set: reviews done is bet 2's number (docs/PLAN.md); drills and the final test count too.
+  const counted = React.useRef<string[] | null>(null)
+  React.useEffect(() => {
+    if (!qs?.length || i < qs.length || counted.current === qs) return
+    counted.current = qs
+    track("Practice finished", { mode: review ? "review" : final ? "final test" : "drill", score: `${score}/${qs.length}` })
+  }, [i, qs, score, review, final])
   if (!qs) return <div className="h-80" />
   if (review && !qs.length) return <ReviewEmpty />
   if (i >= qs.length)
