@@ -11,7 +11,6 @@
 //        node scripts/brand-check.ts --live <url> (the live site: every file in its kit.json, the icons and the share card)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { execFileSync } from "node:child_process"
-import { Resvg } from "@resvg/resvg-js"
 import { join } from "node:path"
 import { activePreset, brandOf, cleanSvg, hexOf, inputsOf, kitFiles, kitSources, publicPath, readGenerated, readTokens, sha256, sourceArt, zipNames, presetDir } from "./brand-kit-lib.ts"
 import { KIT_DIR } from "../src/brand/kit.ts"
@@ -85,6 +84,8 @@ if (live > -1) {
     } catch (e) {
       fail(String((e as { stderr?: Buffer }).stderr ?? e).trim())
     }
+    // Loaded here, not at the top: --live (the Live brand kit workflow) runs with no packages installed.
+    const { Resvg } = await import("@resvg/resvg-js")
     const draw = (svg: string) => new Resvg(svg, { fitTo: { mode: "width", value: 512 } }).render().pixels
     const same = (a: string, b: string) => {
       const x = draw(readFileSync(a, "utf8")), y = draw(readFileSync(b, "utf8"))
