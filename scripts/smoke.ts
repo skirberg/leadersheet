@@ -342,6 +342,9 @@ try {
   const tap = (i: number) => page.eval(`${chips}[${i}].click()`)
   const step = (label: string) => page.eval(`[...document.querySelectorAll("section button")].find((b) => b.textContent.trim().startsWith(${JSON.stringify(label)})).click()`)
   await waitFor(`${chips}.length === 32`)
+  // The game loads in its own file (next/dynamic) and comes alive a moment after the rest of the page: tap once its
+  // chips carry React's props, as the lesson checks below do.
+  await waitFor(`${chips}[0] && Object.keys(${chips}[0]).some((k) => k.startsWith("__reactProps"))`, 10000)
   for (let i = 0; i < 10; i++) await tap(i)
   await sleep(150)
   await step("Next")

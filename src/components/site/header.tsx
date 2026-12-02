@@ -21,7 +21,7 @@ export function SiteHeader() {
           <DesktopNav />
           <div className="ml-auto flex items-center gap-1.5">
             <StreakChip className="hidden xl:inline-flex" />
-            <ModeSwitch className="hidden lg:flex" />
+            <ModeSwitch className="hidden lg:grid" />
             <ModeToggle className="lg:hidden" />
             <SearchButton />
             <ThemeToggle />
