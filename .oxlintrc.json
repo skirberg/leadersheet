@@ -69,6 +69,15 @@
       "rules": {
         "unicorn/no-array-sort": "off"
       }
+    },
+    {
+      "files": [
+        "scripts/brand-kit.mjs"
+      ],
+      "rules": {
+        "unicorn/no-array-sort": "off",
+        "oxc/no-map-spread": "off"
+      }
     }
   ],
   "ignorePatterns": [
