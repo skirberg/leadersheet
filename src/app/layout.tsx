@@ -126,8 +126,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </CommandMenuProvider>
           </ProgressProvider>
         </ThemeProvider>
-        {/* Vercel Web Analytics: anonymous page views and a few custom events, no cookies. Speed Insights: how fast pages
-            load and respond for real readers (Core Web Vitals), from the same origin. Telemetry: returns and errors. */}
+        {/* Vercel Web Analytics: every visit and the site's events, no cookies. Speed Insights: how fast pages
+            load and respond for real readers (Core Web Vitals), from the same origin. Telemetry: returns, errors, PostHog and the consent question. */}
         <Analytics />
         <SpeedInsights />
         <Telemetry />

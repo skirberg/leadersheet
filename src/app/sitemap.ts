@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/practice/",
     "/sheet/",
     "/built/",
+    "/privacy/",
     "/brand/",
     ...SESSIONS.map((s) => lessonHref(s)),
     ...FRAMEWORKS.map((f) => `/frameworks/${f.id}/`),

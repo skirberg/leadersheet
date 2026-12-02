@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ game: str
 }
 
 const OWN_LINE = new Set<string>(["team", "decide"])
+const PRIVATE = new Set<string>(["network", "values"])
 
 export default async function GamePage({ params }: { params: Promise<{ game: string }> }) {
   const { game } = await params
@@ -72,7 +73,9 @@ export default async function GamePage({ params }: { params: Promise<{ game: str
           </Link>
         </div>
         {/* The game draws its title as the card's h2 once it loads; the page's own heading is in the HTML from the start. */}
-        <div className="span-main min-w-0 lg:row-span-2 lg:row-start-1 lg:max-w-cols-8">
+        {/* The network map and the values mirror show names people type: replays show a blank box there and clicks
+            there send no text (ph-no-capture, src/lib/posthog.ts). */}
+        <div className={`span-main min-w-0 lg:row-span-2 lg:row-start-1 lg:max-w-cols-8${PRIVATE.has(g.id) ? " ph-no-capture" : ""}`}>
           <h1 className="sr-only">{q.title}</h1>
           <FirstUse event="Game played" props={{ game: g.id }}>
             <GameView id={g.id as GameId} />

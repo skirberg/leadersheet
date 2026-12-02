@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { readFileSync } from "node:fs"
 import { ArrowUpRight } from "lucide-react"
 import { BRAND } from "@/brand"
@@ -82,9 +83,17 @@ const STACK: { title: string; items: Item[] }[] = [
     ],
   },
   {
+    title: "Analytics",
+    items: [
+      { name: "PostHog", version: v("posthog-js"), what: "Every page, tap and scroll, heatmaps, replays with typing masked, errors and Web Vitals. Served from this domain, after the page has loaded.", url: "https://posthog.com" },
+      { name: "Vercel Web Analytics", what: "Visits and the site’s own events, counted without cookies.", url: "https://vercel.com/docs/analytics" },
+      { name: "Cookies", what: "One first-party cookie outside Europe; in Europe, none until you agree. What we count is on the privacy page.", url: "/privacy/" },
+    ],
+  },
+  {
     title: "Hosting",
     items: [
-      { name: "Vercel", what: "Builds and serves the site. Web Analytics counts visits, returns, errors and a few anonymous actions, with no cookies; Speed Insights times real page loads.", url: "https://vercel.com" },
+      { name: "Vercel", what: "Builds and serves the site. Web Analytics counts every visit without cookies; Speed Insights times real page loads.", url: "https://vercel.com" },
       { name: "GitHub", what: "Holds the code. The link goes to the maker’s profile.", url: BRAND.author.url },
     ],
   },
@@ -152,10 +161,16 @@ export default function BuiltPage() {
               <li key={it.name} className="grid gap-1 py-3 cols-label">
                 <span className="flex items-baseline gap-2">
                   {it.url ? (
-                    <a href={it.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline-offset-4 hover:underline">
-                      {it.name}
-                      <ArrowUpRight className="size-3.5 text-muted-foreground" />
-                    </a>
+                    it.url.startsWith("/") ? (
+                      <Link href={it.url} className="inline-flex items-center gap-1 font-semibold underline-offset-4 hover:underline">
+                        {it.name}
+                      </Link>
+                    ) : (
+                      <a href={it.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline-offset-4 hover:underline">
+                        {it.name}
+                        <ArrowUpRight className="size-3.5 text-muted-foreground" />
+                      </a>
+                    )
                   ) : (
                     <span className="font-semibold">{it.name}</span>
                   )}

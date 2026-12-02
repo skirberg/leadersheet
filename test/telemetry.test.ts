@@ -23,3 +23,17 @@ test("error lines carry no addresses, emails or numbers, and stay short", () => 
   assert.ok(errorLine("x".repeat(500)).length <= 100)
   assert.equal(errorLine(undefined), "unknown")
 })
+
+test("the cookie question goes to the EU, the EEA, the UK and Switzerland, and nowhere else", async () => {
+  const { needsConsent } = await import("../src/lib/posthog.ts")
+  for (const tz of ["Europe/Berlin", "Europe/London", "Europe/Zurich", "Atlantic/Reykjavik", "Atlantic/Canary", "Europe/Dublin"]) assert.ok(needsConsent(tz), tz)
+  for (const tz of ["America/New_York", "Asia/Dubai", "Australia/Sydney", "Atlantic/Bermuda", "UTC", undefined]) assert.ok(!needsConsent(tz), String(tz))
+})
+
+test("every URL PostHog records loses its # part, where a name can travel", async () => {
+  const { withoutHash } = await import("../src/lib/posthog.ts")
+  assert.equal(withoutHash("https://leadersheet.io/play/values/#n=Sam&v=1"), "https://leadersheet.io/play/values/")
+  assert.equal(withoutHash("https://leadersheet.io/learn/"), "https://leadersheet.io/learn/")
+  assert.equal(withoutHash("#n=Sam"), "#n=Sam", "only full URLs are touched")
+  assert.equal(withoutHash(42), 42)
+})

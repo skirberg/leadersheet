@@ -1,6 +1,6 @@
 # Security
 
-Leadersheet is a static site: no server code, no accounts, no database and no cookies. Progress is kept in your own browser (`localStorage`) and never sent anywhere. Anonymous usage counts go to Vercel Web Analytics, which sets no cookies.
+Leadersheet is a static site: no server code, no accounts and no database. Progress is kept in your own browser (`localStorage`) and never sent anywhere. Usage is counted by Vercel Web Analytics (no cookies) and PostHog (a first-party cookie outside Europe; in Europe, none until you agree), both through this domain; what is counted is at https://leadersheet.io/privacy/.
 
 ## Reporting a problem
 

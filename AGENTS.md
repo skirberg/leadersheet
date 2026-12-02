@@ -4,7 +4,7 @@ For people and AI coding agents. Read this before changing anything; DESIGN.md h
 
 ## What it is
 
-A static Next.js site (`output: "export"`): 24 lessons, each with an interactive model, a decision case, readings, frameworks and a three-question check, plus an arcade of quizzes and a practice area. No server, no accounts, no cookies. Progress lives in `localStorage` (`src/lib/store.tsx`).
+A static Next.js site (`output: "export"`): 24 lessons, each with an interactive model, a decision case, readings, frameworks and a three-question check, plus an arcade of quizzes and a practice area. No server and no accounts. Progress lives in `localStorage` (`src/lib/store.tsx`). Analytics: Vercel Web Analytics and PostHog, with a first-party cookie outside Europe and a cookie question in Europe (`src/lib/posthog.ts`, /privacy/).
 
 ## Before you call a change done
 
@@ -22,7 +22,7 @@ Layout or page changes also need `npm run qa` (every page at 320 to 1280 px, lig
 - **Voice:** short, concrete, a little dry, never cute. The banned words are in `BRAND.never` and `npm run voice` fails on them.
 - **Design:** tokens only. Their source is `src/brand/presets/<preset>/tokens/` (W3C design tokens: primitives, then light, dark and high-contrast themes); `npm run tokens` writes `tokens.css`, `tokens.ts` and `public/tokens.json` from it, and CI fails if they drift. Code reads colours from CSS variables, or from `COLORS` in `@/brand` where CSS cannot reach (a canvas). One pink accent per view, pink is never an error color, 44 px touch targets, reduced motion respected, durations from `--dur-*`. Rolling numbers keep a plain-text copy (`Num`). Components inside a lesson's model size by container queries (`@container` on `LabFrame`), not the window.
 - **Grid:** every page is a `page` and every block takes a span (`span-wide`, `-head`, `-center`, `-rail`, `-main`, `-read`) so its edges fall on column lines; no page sets its own width. Widths inside a block are `max-w-cols-N`. The numbers are layout tokens; DESIGN.md (Grid) has the system, `?grid` on any address draws it, and `npm run qa` fails anything off it.
-- **No new trackers, cookies or third-party scripts.** The CSP in `vercel.json` will block them; changing it is a reviewed decision.
+- **Analytics go through `track()` in `src/lib/analytics.ts`**, which sends to Vercel Web Analytics, PostHog and, once their IDs are set, GA4 and the Meta Pixel. PostHog loads from `/relay` (rewritten in `vercel.json`) after the page is idle. A part of the site that shows something a person typed gets the `ph-no-capture` class. Any other tracker, cookie or third-party script is blocked by the CSP in `vercel.json`; adding one is a reviewed decision, and /privacy/ must say it. Environment variables (Vercel, production only): `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN`; optional `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_META_PIXEL_ID`.
 - **Share cards:** every page names a 1200 x 630 card that robots.txt lets bots fetch (`npm run previews`). Don't disallow `/og/*.png`.
 - **Every surface ships with the feature.** `npm test` (`test/surfaces.test.ts`) fails until a new game has its own card (`npm run build && npm run og`), a link and the right count in the README, and every analytics event is listed under "What we count" in `docs/PLAN.md`. Also update `/built/`, `llms.txt` (`src/lib/seo.ts`) and the screenshots (`npm run shots`) when the change shows there.
 - **Deploys** happen from `main` through Vercel's Git integration. Don't deploy from a session.

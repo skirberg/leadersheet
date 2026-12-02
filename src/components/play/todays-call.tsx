@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { track } from "@vercel/analytics"
+import { track } from "@/lib/analytics"
 import { ArrowRight } from "lucide-react"
 import { FrameworkRail, GradeMark, OtherCall } from "@/components/learn/call-parts"
 import { CallCard, CallChoices, CallLine } from "@/components/play/call-face"

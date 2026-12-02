@@ -242,13 +242,27 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/relay/static/:path(.*)",
+      "destination": "https://us-assets.i.posthog.com/static/:path"
+    },
+    {
+      "source": "/relay/array/:path(.*)",
+      "destination": "https://us-assets.i.posthog.com/array/:path"
+    },
+    {
+      "source": "/relay/:path(.*)",
+      "destination": "https://us.i.posthog.com/:path"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://vercel.live; style-src 'self' 'unsafe-inline' https://vercel.live; img-src 'self' data: blob: https://vercel.live https://vercel.com; font-src 'self' data: https://vercel.live https://assets.vercel.com; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; frame-src https://vercel.live; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://samikirberg.com https://www.samikirberg.com; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://vercel.live https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://vercel.live; img-src 'self' data: blob: https://vercel.live https://vercel.com https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data: https://vercel.live https://assets.vercel.com; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; frame-src https://vercel.live; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://samikirberg.com https://www.samikirberg.com; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",

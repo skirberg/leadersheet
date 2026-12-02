@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { track } from "@vercel/analytics"
+import { track } from "@/lib/analytics"
 import { ArrowLeft, ArrowRight, ChevronDown, Lock, Plus, RotateCcw, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Num } from "@/components/motion/number"
@@ -15,7 +15,8 @@ import { ShareResult } from "./share"
 /*
   Map your network: name the people you talk work through with, mark who knows whom, and see your network constraint,
   Burt's measure of how closed the circle is (src/lib/network.ts). One step per screen, the map drawing itself as you
-  answer. Names stay in this browser; nothing is sent, and analytics get the count and the score, never a name.
+  answer. Names stay in this browser; nothing is sent, and analytics get the count and the score, never a name (the
+  game page is ph-no-capture: replays show a blank box here and clicks send no text).
 */
 
 const MIN = 3

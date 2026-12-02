@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { track } from "@vercel/analytics"
+import { track } from "@/lib/analytics"
 import { ArrowLeft, ArrowRight, Check as CheckIcon, RotateCcw, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"

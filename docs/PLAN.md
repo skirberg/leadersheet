@@ -150,7 +150,7 @@ Vote, discuss and revote has the strongest classroom evidence ([Smith 2009](http
 
 ## What we count
 
-Vercel Web Analytics: page views and these anonymous events, with no cookies and nothing that names a person. `npm test` fails if the code sends an event this table doesn't list. Vercel Speed Insights: load and response times (Core Web Vitals) from real readers, per page.
+Every event below goes to Vercel Web Analytics (every visit, no cookies) and PostHog (project leadersheet.io, organization Leadersheet), and to Google Analytics 4 and the Meta Pixel once their IDs are set (`src/lib/analytics.ts`). PostHog also records page views and page leaves (time and scroll depth), every click, rage and dead clicks, heatmaps, Web Vitals, errors with their stack, and session replays with typing masked; the network map, the values mirror and the sheet are never recorded, and every URL loses its `#` part. Outside Europe PostHog keeps a first-party cookie; in Europe it counts without cookies until the visitor says yes (`src/lib/posthog.ts`). Nothing names a person. Vercel Speed Insights: load and response times from real readers. `npm test` fails if the code sends an event this table doesn't list; /privacy/ says it all in plain words.
 
 | Event | Sent when | Tells us |
 |---|---|---|
@@ -158,6 +158,7 @@ Vercel Web Analytics: page views and these anonymous events, with no cookies and
 | `Error` | A script error, a failed promise or a page that broke (where, scrubbed first words, page); three a page at most | What broke, and where, before a reader tells us |
 | `Practice finished` | A drill, the final test or a review set ends (mode, score) | Bet 2: reviews done |
 | `Search used` | A search result is opened (lesson, framework, game or page; never the words typed) | Whether people find things by search |
+| `Cookies answered` | A visitor in Europe answers the cookie question (allowed) | How many say yes, so replays there can be read as a sample |
 | `Daily call` | Today's call is made (number, grade, how sure) | Bet 1: daily plays |
 | `Class mode reveal` | A class reaches the reveal | Bet 4: class sessions |
 | `Rewind` | A line is taken back in a conversation | Bet 3: rewinds per session |

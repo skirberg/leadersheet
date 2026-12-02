@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils"
 
 /** Every game in the arcade, plus the pages that are shared. Team math and the decide test keep their own cards. */
 export const GAME_CARDS = GAMES.map((g) => g.id).filter((id) => id !== "team" && id !== "decide")
-export const PAGE_CARDS = ["today", "today-class", "practice", "learn", "frameworks", "built", "brand", "play", "mirror"] as const
+export const PAGE_CARDS = ["today", "today-class", "practice", "learn", "frameworks", "built", "brand", "privacy", "play", "mirror"] as const
 export const isPageCard = (id: string) => (PAGE_CARDS as readonly string[]).includes(id) || (GAME_CARDS as string[]).includes(id)
 
 /* ─────────────── Parts drawn at card size ─────────────── */
@@ -534,7 +534,7 @@ function card(id: string): Card | null {
         title: ["How it’s ", "built", ""],
         size: "xl",
         line: "Open source tools, a small design system and a lot of checking.",
-        foot: "No server · no accounts · no cookies",
+        foot: "No server · no accounts · free",
         panel: "grid content-center",
         body: (
           <ul className="grid">
@@ -542,6 +542,33 @@ function card(id: string): Card | null {
               <li key={name} className="flex items-baseline justify-between gap-4 border-b border-border py-4 text-[24px] last:border-b-0">
                 <span className="font-semibold">{name}</span>
                 <span className="text-muted-foreground tnum">{v(pkg)}</span>
+              </li>
+            ))}
+          </ul>
+        ),
+      }
+    }
+
+    case "privacy": {
+      const rows: [string, string][] = [
+        ["Counted", "Pages, taps, scrolls, errors, speed"],
+        ["Replays", "Typing masked, names never recorded"],
+        ["Cookies", "In Europe, only after a yes"],
+        ["Never", "Your name, your email, a sale"],
+      ]
+      return {
+        kicker: "Privacy",
+        title: ["What we ", "count", ""],
+        size: "xl",
+        line: "And how to stop it.",
+        foot: "No accounts · progress stays in your browser",
+        panel: "grid content-center",
+        body: (
+          <ul className="grid">
+            {rows.map(([k, v]) => (
+              <li key={k} className="grid gap-1 border-b border-border py-4 last:border-b-0">
+                <span className="text-[24px] font-semibold">{k}</span>
+                <span className="text-[19px] text-muted-foreground">{v}</span>
               </li>
             ))}
           </ul>

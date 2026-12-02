@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { track } from "@vercel/analytics"
+import { track } from "@/lib/analytics"
 import { ArrowRight, Check as CheckIcon, RotateCcw, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

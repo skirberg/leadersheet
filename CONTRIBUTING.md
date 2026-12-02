@@ -25,7 +25,7 @@ Open an issue with the **Content correction** template: the page, what it says, 
 - **Numbers are real text.** Animated numbers keep a plain-text copy (`src/components/motion/number.tsx`).
 - **Every decision case** lands on a real row of its lesson's framework, and any model state it writes must be state that model reads (`npm run cases`).
 - **Accessibility:** WCAG 2.2 AA, keyboard reachable, reduced motion respected, 44 px targets on touch.
-- **No accounts, no cookies, no tracking beyond Vercel's cookieless analytics.** Progress stays in the visitor's browser.
+- **No accounts.** Progress stays in the visitor's browser. Analytics go through `track()` in `src/lib/analytics.ts`; anything a person types stays out of them (`ph-no-capture`, masked inputs). /privacy/ lists what is counted.
 
 ## Content you contribute
 

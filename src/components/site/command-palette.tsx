@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { track } from "@vercel/analytics"
+import { track } from "@/lib/analytics"
 import { FileText } from "lucide-react"
 import {
   CommandDialog,

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { track } from "@vercel/analytics"
+import { track } from "@/lib/analytics"
 import { useProgress } from "@/lib/store"
 
 /**

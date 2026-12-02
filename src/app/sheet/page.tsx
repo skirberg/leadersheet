@@ -14,7 +14,8 @@ export default function SheetPage() {
   return (
     // A document on the middle eight columns, like a page on a desk (DESIGN.md, Grid); paper size takes over in print.
     <div className="page print:block print:max-w-none print:p-0">
-      <div className="span-center grid min-w-0 gap-8">
+      {/* A sheet can carry a name and mirror answers: kept out of replays and click text (src/lib/posthog.ts). */}
+      <div className="span-center grid min-w-0 gap-8 ph-no-capture">
         <SheetView />
       </div>
     </div>

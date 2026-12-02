@@ -31,6 +31,9 @@ export function SiteFooter() {
           <Link href="/brand/" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
             Brand
           </Link>
+          <Link href="/privacy/" className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            Privacy
+          </Link>
           <a
             href={BRAND.author.url}
             target="_blank"

@@ -1,6 +1,6 @@
 "use client"
 
-import { track } from "@vercel/analytics"
+import { track } from "@/lib/analytics"
 import * as React from "react"
 import { Question } from "./quiz"
 import { Burst } from "@/components/play/burst"

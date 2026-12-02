@@ -1,13 +1,13 @@
 "use client"
 
-import { track } from "@vercel/analytics"
+import { track } from "@/lib/analytics"
 import * as React from "react"
 import { localDay, reschedule, type Review } from "./review"
 
 export { localDay }
 export { REVIEW_GAPS, dueOf } from "./review"
 
-/* Progress lives in this browser only. Nothing is sent anywhere. */
+/* Progress lives in this browser only. The store is never sent anywhere (analytics see events, src/lib/analytics.ts). */
 const KEY = "leadersheet-progress"
 
 export type Mode = "study" | "play"
