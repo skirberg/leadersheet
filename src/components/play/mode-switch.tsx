@@ -1,7 +1,6 @@
 "use client"
 
 import { BookOpen, Gamepad2 } from "lucide-react"
-import { m } from "framer-motion"
 import { useProgress } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
@@ -34,12 +33,23 @@ export function ModeToggle({ className }: { className?: string }) {
   )
 }
 
-/** Lessons first or games first. Changes the order, never hides content. */
+/**
+ * Lessons first or games first. Changes the order, never hides content. Two equal halves and one pill that slides
+ * between them in CSS (a transform, timed by --dur-ui, still under reduced motion), so the header ships no Motion.
+ */
 export function ModeSwitch({ className }: { className?: string }) {
   const { mode, setMode, ready } = useProgress()
   const play = ready && mode === "play"
   return (
-    <div role="group" aria-label="What comes first" className={cn("flex h-10 items-center rounded-full bg-muted p-1", className)}>
+    <div role="group" aria-label="What comes first" className={cn("relative grid h-10 grid-cols-2 items-center rounded-full bg-muted p-1", className)}>
+      {/* The pill must not take a click on the half it slides over. */}
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-foreground transition-transform duration-(--dur-ui) ease-(--ease-draft) motion-reduce:transition-none",
+          play && "translate-x-full"
+        )}
+      />
       {(
         [
           ["study", ORDER_LABEL.study, BookOpen],
@@ -54,12 +64,10 @@ export function ModeSwitch({ className }: { className?: string }) {
             aria-pressed={on}
             onClick={() => setMode(id)}
             className={cn(
-              "relative flex h-full items-center gap-1.5 rounded-full px-3 text-sm whitespace-nowrap text-muted-foreground transition-colors duration-(--dur-ui) hover:text-foreground",
+              "relative flex h-full items-center justify-center gap-1.5 rounded-full px-3 text-sm whitespace-nowrap text-muted-foreground transition-colors duration-(--dur-ui) hover:text-foreground",
               on && "font-semibold text-background hover:text-background"
             )}
           >
-            {/* The pill slides over the other button for a moment; it must not take that button's click. */}
-            {on && <m.span layoutId="mode-pill" className="pointer-events-none absolute inset-0 rounded-full bg-foreground" />}
             <Icon className="relative size-4" />
             <span className="relative">{label}</span>
           </button>

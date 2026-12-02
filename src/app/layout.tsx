@@ -6,10 +6,10 @@ import { ThemeProvider } from "next-themes"
 import "./globals.css"
 import { ProgressProvider } from "@/lib/store"
 import { CommandMenuProvider } from "@/components/site/command-menu"
-import { SiteFooter, SiteHeader } from "@/components/site/header"
+import { SiteHeader } from "@/components/site/header"
+import { SiteFooter } from "@/components/site/footer"
 import { GridOverlay } from "@/components/site/grid-overlay"
 import { BRAND } from "@/brand"
-import { MotionProvider } from "@/components/motion/motion-provider"
 import { PageTransition } from "@/components/motion/page-transition"
 import { ThemeColor } from "@/components/site/theme-color"
 
@@ -109,24 +109,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <ThemeColor />
-          <MotionProvider>
-            <ProgressProvider>
-              <CommandMenuProvider>
-                <a
-                  href="#main"
-                  className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
-                >
-                  Skip to content
-                </a>
-                <SiteHeader />
-                <main id="main" className="flex-1">
-                  <PageTransition>{children}</PageTransition>
-                </main>
-                <SiteFooter />
-                <GridOverlay />
-              </CommandMenuProvider>
-            </ProgressProvider>
-          </MotionProvider>
+          <ProgressProvider>
+            <CommandMenuProvider>
+              <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
+              >
+                Skip to content
+              </a>
+              <SiteHeader />
+              <main id="main" className="flex-1">
+                <PageTransition>{children}</PageTransition>
+              </main>
+              <SiteFooter />
+              <GridOverlay />
+            </CommandMenuProvider>
+          </ProgressProvider>
         </ThemeProvider>
         {/* Vercel Web Analytics: anonymous page views and a few custom events, no cookies. Speed Insights: how fast pages
             load and respond for real readers (Core Web Vitals), from the same origin. Telemetry: returns and errors. */}

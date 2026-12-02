@@ -5,6 +5,7 @@ import { Check as CheckIcon, X } from "lucide-react"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { Toggle } from "@base-ui/react/toggle"
 import { m } from "framer-motion"
+import { MotionProvider } from "@/components/motion/motion-provider"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
@@ -48,26 +49,29 @@ export function Segmented<T extends string>({
   className?: string
 }) {
   const pill = React.useId()
+  // Motion comes with the models that use it (here and in Team math), not with every page's header.
   return (
-    <ToggleGroup
-      value={[value]}
-      // a tap on the pressed option would empty the group; a segmented control always has one
-      onValueChange={(v) => v[0] && onChange(v[0] as T)}
-      aria-label={label}
-      className={cn("inline-flex max-w-full flex-wrap rounded-md border border-border bg-muted p-1", className)}
-    >
-      {options.map((o) => (
-        <Toggle
-          key={o.value}
-          value={o.value}
-          className="relative min-h-11 rounded-[4px] px-3 text-sm text-muted-foreground transition-colors duration-(--dur-ui) hover:text-foreground data-pressed:font-semibold data-pressed:text-foreground"
-        >
-          {/* Like the mode pill: while it slides it must not take the next option's click. */}
-          {value === o.value && <m.span layoutId={pill} className="pointer-events-none absolute inset-0 rounded-[4px] bg-card shadow-[0_0_0_1px_var(--rule)]" />}
-          <span className="relative">{o.label}</span>
-        </Toggle>
-      ))}
-    </ToggleGroup>
+    <MotionProvider>
+      <ToggleGroup
+        value={[value]}
+        // a tap on the pressed option would empty the group; a segmented control always has one
+        onValueChange={(v) => v[0] && onChange(v[0] as T)}
+        aria-label={label}
+        className={cn("inline-flex max-w-full flex-wrap rounded-md border border-border bg-muted p-1", className)}
+      >
+        {options.map((o) => (
+          <Toggle
+            key={o.value}
+            value={o.value}
+            className="relative min-h-11 rounded-[4px] px-3 text-sm text-muted-foreground transition-colors duration-(--dur-ui) hover:text-foreground data-pressed:font-semibold data-pressed:text-foreground"
+          >
+            {/* Like the mode pill: while it slides it must not take the next option's click. */}
+            {value === o.value && <m.span layoutId={pill} className="pointer-events-none absolute inset-0 rounded-[4px] bg-card shadow-[0_0_0_1px_var(--rule)]" />}
+            <span className="relative">{o.label}</span>
+          </Toggle>
+        ))}
+      </ToggleGroup>
+    </MotionProvider>
   )
 }
 

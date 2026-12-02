@@ -6,7 +6,9 @@ import { LazyMotion, MotionConfig } from "framer-motion"
 const features = () => import("./features").then((m) => m.default)
 
 /*
-  One spring for every Motion animation on the site; honors the system reduced-motion setting.
+  One spring for every Motion animation on the site; honors the system reduced-motion setting. Wrapped around the
+  components that use Motion (the segmented controls in labs/kit.tsx), not the whole site: the header and the order
+  switch slide in CSS, so a page without one of those controls ships no Motion.
   Components use `m.*` from "framer-motion" (`strict` turns a full `motion.*` into an error). Import Motion from
   "framer-motion", not "motion/react": that entry re-exports the whole library through a namespace, so every page would ship all of it.
 */
